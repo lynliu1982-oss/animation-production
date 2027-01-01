@@ -38,6 +38,11 @@ jobs:
           mkdir -p samples/bike-light-preview/dist/bike-two
           cp "samples/bIKE two/demo/index.html" samples/bike-light-preview/dist/bike-two/index.html
           cp "samples/bIKE two/demo/sample.mp4" samples/bike-light-preview/dist/bike-two/sample.mp4
+      - name: Include BIKE TWO round five
+        run: |
+          mkdir -p samples/bike-light-preview/dist/bike-two/v005
+          cp "samples/bIKE two/versions/v005/demo/index.html" samples/bike-light-preview/dist/bike-two/v005/index.html
+          cp "samples/bIKE two/versions/v005/demo/sample.mp4" samples/bike-light-preview/dist/bike-two/v005/sample.mp4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

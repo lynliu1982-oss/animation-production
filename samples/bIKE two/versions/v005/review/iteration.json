@@ -1,0 +1,24 @@
+{
+  "version": "v005",
+  "source_id": "https://drive.google.com/file/d/13XsqShKZxP0CyaAZvFNB4hHXWfXSWu7_/view",
+  "selection": {
+    "source_start": 0.8,
+    "source_end": 30.8
+  },
+  "sample": "demo/sample.mp4",
+  "parameters": "src/parameters.json",
+  "issues": "review/issue-implementation.json",
+  "issue_count": 91,
+  "sample_sha256": "89d83a6467924eb998b7494de38dea5c9b97b805227c3ac888d40975da12da60",
+  "source_sha256": "642bd339158084ad5ff4de55923e4badf7dfb7b341d2e7a16d5bb17ac87b08a2",
+  "diagnostics": {
+    "frames_sampled": 60,
+    "mean_block_ssim_luma": 0.3128,
+    "meaning": "pixel diagnostic only; not style similarity"
+  },
+  "acceptance": "未通过；未获得90分证据；不得作为最终参数基线",
+  "notes": [
+    "人工检查为全段2fps抽帧和重点画面；动作连续性及音频仍未完整验证。",
+    "不把已修改代码等同于修复通过。"
+  ]
+}
