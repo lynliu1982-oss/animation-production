@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "source": {"id": "", "file": "", "rights": "unknown", "engine": null, "project": null},
+  "media": {"duration_seconds": null, "width": null, "height": null, "fps": null, "color_space": null},
+  "style_rules": [
+    {
+      "id": "rule-001",
+      "category": "lighting",
+      "scope": "global",
+      "observation": "",
+      "status": "unknown",
+      "confidence": null,
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "inferred_range": null,
+      "implementation": null,
+      "validation": ""
+    }
+  ],
+  "shot_index": [],
+  "unknowns": [],
+  "acceptance": []
+}
