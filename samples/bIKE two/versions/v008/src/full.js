@@ -957,10 +957,47 @@ function showCameraCoords(){
  let vals=[...freeCamera.position.toArray(),...orbit.target.toArray()];
  coords.forEach((el,i)=>{if(document.activeElement!==el)el.value=vals[i].toFixed(2)});
 }
+const dragMode=document.querySelector('#drag-mode');
+function setDragMode(){
+ if(!orbit)return;
+ let pan=dragMode.value==='pan';
+ orbit.mouseButtons.LEFT=pan?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;
+ orbit.mouseButtons.RIGHT=pan?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;
+ orbit.touches.ONE=pan?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;
+ orbit.touches.TWO=THREE.TOUCH.DOLLY_PAN;
+ document.querySelector('#drag-help').textContent=pan?
+  '左键拖动平移，右键拖动旋转，滚轮缩放。手机单指平移，双指缩放或平移。':
+  '左键拖动旋转，右键拖动平移，滚轮缩放。手机单指旋转，双指缩放或平移。';
+}
+dragMode.addEventListener('change',setDragMode);
+function moveFreeCamera(direction){
+ if(!freeMode||!orbit)return;
+ let step=Math.max(.01,Math.min(100,Number(document.querySelector('#move-step').value)||1));
+ let right=new THREE.Vector3(1,0,0).applyQuaternion(freeCamera.quaternion);
+ right.y=0;right.normalize();
+ let forward=freeCamera.getWorldDirection(new THREE.Vector3());forward.y=0;
+ if(forward.lengthSq()<.00001)forward.set(0,0,-1);else forward.normalize();
+ let delta=new THREE.Vector3();
+ if(direction==='left')delta.copy(right).multiplyScalar(-step);
+ if(direction==='right')delta.copy(right).multiplyScalar(step);
+ if(direction==='forward')delta.copy(forward).multiplyScalar(step);
+ if(direction==='back')delta.copy(forward).multiplyScalar(-step);
+ if(direction==='up')delta.y=step;
+ if(direction==='down')delta.y=-step;
+ freeCamera.position.add(delta);orbit.target.add(delta);
+ orbit.update();showCameraCoords();render(t);
+}
+document.querySelectorAll('[data-camera-move]').forEach(btn=>btn.addEventListener('click',()=>moveFreeCamera(btn.dataset.cameraMove)));
+window.addEventListener('keydown',e=>{
+ if(!freeMode||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
+ let keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'forward',ArrowDown:'back',a:'left',d:'right',w:'forward',s:'back',q:'down',e:'up'};
+ let dir=keys[e.key]||keys[e.key.toLowerCase()];
+ if(dir){e.preventDefault();moveFreeCamera(dir)}
+});
 function initFreeCamera(){
  freeCamera=new THREE.PerspectiveCamera(41, .8,.08,400);
  orbit=new OrbitControls(freeCamera,renderer.domElement);
- orbit.enabled=false;orbit.enableDamping=false;orbit.minDistance=.35;orbit.maxDistance=100;
+ orbit.enabled=false;orbit.enableDamping=false;orbit.minDistance=.35;orbit.maxDistance=100;orbit.screenSpacePanning=true;setDragMode();
  renderer.domElement.style.touchAction='auto';
  orbit.addEventListener('change',()=>{if(freeMode){showCameraCoords();render(t)}});
 }
