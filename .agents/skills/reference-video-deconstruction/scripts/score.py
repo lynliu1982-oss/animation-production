@@ -9,6 +9,17 @@ WEIGHTS = {"visual_color":20, "lighting":15, "materials":15, "camera_composition
 
 def evaluate(d):
     failures, total, weight = [], 0.0, 0
+    selection=d.get("selection", {})
+    try:
+        original=float(selection["original_duration"])
+        start=float(selection["source_start"]);end=float(selection["source_end"])
+        target=min(30.0,original)
+        if original<=0 or start<0 or end>original+.05 or abs((end-start)-target)>.05:
+            failures.append("selection duration/range invalid")
+        if not selection.get("reason"): failures.append("selection reason missing")
+        if original<=30 and start>.05: failures.append("short source must use full duration")
+    except (KeyError,TypeError,ValueError):
+        failures.append("selection metadata missing")
     a = d.get("alignment", {})
     if not a.get("verified") or not a.get("evidence"): failures.append("alignment not verified")
     for gate in ("procedural_demo", "playback", "evidence_complete"):
