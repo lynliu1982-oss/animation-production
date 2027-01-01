@@ -21,6 +21,12 @@ function tex(c,color=true){let t=new THREE.CanvasTexture(c);if(color)t.colorSpac
 let maps=[];
 function load(key,x,y,color=false){let t=new THREE.TextureLoader().load(assets[key]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);t.anisotropy=8;if(color)t.colorSpace=THREE.SRGBColorSpace;maps.push(t);return t}
 let asphalt=new THREE.MeshPhysicalMaterial({clearcoat:.75,clearcoatRoughness:.16,color:0xb1b4b7,map:load('asphalt_03-color',42,5,true),normalMap:load('asphalt_03-normal',42,5),normalScale:new THREE.Vector2(.82,.82),roughnessMap:load('asphalt_03-rough',42,5),roughness:.48,metalness:.04});
+// Extend the ground beyond the shot so the aerial view never exposes an empty background.
+let groundMap=asphalt.map.clone();groundMap.repeat.set(155,155);
+let groundNormal=asphalt.normalMap.clone();groundNormal.repeat.set(155,155);
+let ground=mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial({
+ color:0x85878a,map:groundMap,normalMap:groundNormal,normalScale:new THREE.Vector2(.55,.55),roughness:.82
+}),scene,false,true);ground.rotation.x=-Math.PI/2;ground.position.y=-.045;
 let road=mesh(new THREE.PlaneGeometry(165,20),asphalt,scene,false,true);road.rotation.x=-Math.PI/2;road.position.set(45,0,1.5);
 // Real scene reflection, attenuated and blurred by a spatially varying wetness field.
 const wetShader={
@@ -270,7 +276,41 @@ function sample(t){let k=0;while(k<keys.length-2&&t>keys[k+1][0])k++;
  return (2*u**3-3*u*u+1)*x+(u**3-2*u*u+u)*m0+(-2*u**3+3*u*u)*y+(u**3-u*u)*m1;
 }
 function smooth(a,b,t){let u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)}
-function render(t){let x=sample(t),wide=smooth(27.3,30.2,t),intro=1-smooth(0,2.5,t);
+let panorama=true;
+const panCamera=new THREE.OrthographicCamera(-55,55,18.333,-18.333,.1,400);
+panCamera.position.set(46,58,68);panCamera.lookAt(46,0,0);panCamera.rotateZ(-.12);
+function setPan(on){
+ panorama=!!on;document.body.classList.toggle('panorama',panorama);
+ renderer.setSize(panorama?1500:800,panorama?500:1000,false);
+ renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';
+ let extent=panorama?65:13;
+ Object.assign(sun.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent});
+ sun.shadow.camera.updateProjectionMatrix();
+ document.querySelector('#pan-toggle').textContent=panorama?'切换镜头预览':'返回全景总览';
+ render(t);
+}
+window.setPan=setPan;
+const zoomControl=document.querySelector('#pan-zoom'),positionControl=document.querySelector('#pan-position');
+function adjustPan(){
+ let z=+zoomControl.value,offset=+positionControl.value*(55-55/z);
+ panCamera.position.set(46+offset,58,68);panCamera.lookAt(46+offset,0,0);panCamera.rotateZ(-.12);
+ panCamera.zoom=z;panCamera.updateProjectionMatrix();
+ document.querySelector('#zoom-label').textContent=z.toFixed(1)+'×';
+ if(panorama)render(t);
+}
+zoomControl.oninput=adjustPan;positionControl.oninput=adjustPan;
+
+function render(t){
+ if(panorama){
+  stations.forEach(g=>{g.visible=true;g.scale.y=1});
+  bike.bike.position.x=0;for(let w of bike.wheels)w.rotation.z=0;
+  for(let p of smoke)p.o.visible=false;
+  sun.position.set(75,65,-43);sun.target.position.set(46,0,0);sun.intensity=3*look.sun;
+  end.style.display='none';document.querySelector('#seek').value=t;
+  document.querySelector('#clock').textContent='全景总览 · 选择时间进入镜头';
+  renderer.render(scene,panCamera);return;
+ }
+ let x=sample(t),wide=smooth(27.3,30.2,t),intro=1-smooth(0,2.5,t);
  let arrivals=new Map([[7,3.6],[14,5.7],[21,7.6],[28,9.1],[35,10.7],[42,12.1],[49,14.3],[56,16.2],[61,17.8],[66,19.2],[73,20.8],[80,22.5],[86,24.1],[93,26.0]]);
  stations.forEach(g=>{let a=arrivals.get(g.position.x);if(a!==undefined){let q=smooth(a-.6,a+.35,t);g.visible=q>.001;g.scale.y=Math.max(.001,q)}});
  bike.bike.position.x=Math.min(1.3,t*.5);for(let w of bike.wheels)w.rotation.z=-t*1.3/.416;
@@ -307,9 +347,10 @@ window.setLook=(values)=>{
 };
 let t=0,playing=false,last=performance.now();
 const seek=document.querySelector('#seek'),play=document.querySelector('#play');
-play.onclick=()=>{if(t>=34.8)t=0;playing=!playing;play.textContent=playing?'暂停':'播放'};
-seek.oninput=()=>{playing=false;play.textContent='播放';t=+seek.value;render(t)};
+play.onclick=()=>{if(panorama)setPan(false);if(t>=34.8)t=0;playing=!playing;play.textContent=playing?'暂停':'播放'};
+seek.oninput=()=>{playing=false;play.textContent='播放';t=+seek.value;if(panorama)setPan(false);else render(t)};
 let notes=[];document.querySelector('#add').onclick=()=>{let v=document.querySelector('#note').value.trim();if(!v)return;notes.push([t.toFixed(2),v]);let li=document.createElement('li');li.textContent=t.toFixed(2)+'s '+v;document.querySelector('#notes').appendChild(li);document.querySelector('#note').value=''};
 document.querySelector('#copy').onclick=async()=>{let s=notes.map(n=>n[0]+'s '+n[1]).join('\n');try{await navigator.clipboard.writeText(s)}catch{document.querySelector('#note').value=s;document.querySelector('#note').select()}};
+document.querySelector('#pan-toggle').onclick=()=>{playing=false;play.textContent='播放';setPan(!panorama)};
 function tick(now){if(playing){t=Math.min(34.8,t+Math.min(.08,(now-last)/1000));if(t>=34.8){playing=false;play.textContent='播放'}render(t)}last=now;requestAnimationFrame(tick)}
-function ready(){if(maps.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){window.renderAt=render;window.renderer=renderer;window.sceneReady=true;render(0);requestAnimationFrame(tick)}else setTimeout(ready,50)}ready();
+function ready(){if(maps.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){window.renderAt=render;window.renderer=renderer;window.sceneReady=true;setPan(true);requestAnimationFrame(tick)}else setTimeout(ready,50)}ready();
