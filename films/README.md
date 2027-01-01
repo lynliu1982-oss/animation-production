@@ -5,7 +5,7 @@
 建议每部影片的 README 写清：
 - 主题、时长、画幅和目标观众
 - 选用的样片路径及其风格特点（可选多部，明确各取什么）
-- 保留与改动的光影、材质、镜头和动效
+- 保留与改动的画风、镜头、动效及适用的光影或材质
 - 源码、素材、导出视频和验收状态的位置
 
-给 Agent 的一句话：读取 .agents/skills/cinematic-motion-quality 和所选样片的 STYLE.md，按本片需求制作；交付前自行检查真实播放与关键镜头。
+给 Agent 的一句话：读取 .agents/skills/animation-production-quality 和所选样片的 STYLE.md，按本片需求制作；交付前自行检查真实播放与关键镜头。
