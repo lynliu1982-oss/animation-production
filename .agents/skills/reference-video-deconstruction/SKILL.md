@@ -16,3 +16,6 @@ description: 按原片提取风格参数，用参数与原片证据生成程序�
 - 模板：templates/ 下的 STYLE.md、style.json、shots.json、scene-plan.json、review.json、iteration-ledger.json、method.md。
 
 仅从已授权素材提取证据；未经授权不公开原片或截图。无法获取原工程时标出推断和未知，不声称知道原插件或真实灯光数值。不同 2D/3D 风格按证据选技术，不强制某个引擎。
+
+## 逐字段目录
+执行时必须读取 templates/parameters.json：包含 140 个首轮字段起点，按镜头、对象和材质槽扩展。每项分别记录原片证据和本轮实现值，不能仅填类别名称。完整输入、输出和循环见 references/workflow.md。

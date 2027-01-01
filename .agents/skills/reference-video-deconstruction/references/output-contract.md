@@ -9,3 +9,5 @@ analysis/<id>/：source.json、shots.json、evidence.json、frames/、review.md�
 STYLE.md 的分镜表写时间/帧范围、相机与动作、画面验收点；另写色彩材质、镜头语言、运动、文字与音频、禁止项、实现与复核。适用时分 16:9/9:16 写布局，未验证的比例不标支持。
 
 style.json 的 duration/fps/supports/tech 描述实际 demo，不冒充源片参数；源片信息在 source.json。palette 是画面采样色板，角色说明写在 STYLE.md。tech 是已实现技术。可选 benchmarkChannel 仅记录可核验来源，未知统计不编造。无配乐则 bgm=null。原库的排行、栏目、双语标题属于目录信息，不能从视频自动推断，未知写 null 或注明待分配。
+
+每轮参数文件使用 templates/parameters.json 的字段结构，逐镜/对象扩展；来源值与重建值分开。版本目录和最终产物见 references/workflow.md。
