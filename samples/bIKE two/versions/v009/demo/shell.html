@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIKE TWO · 程序化对照样片</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#17191c;color:#eee;font:15px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px}#stage{position:relative;width:min(100%,56vh);aspect-ratio:4/5;margin:auto;background:#252525;overflow:hidden;border-radius:8px}#stage canvas{display:block;width:100%;height:100%}#end{position:absolute;inset:0;pointer-events:none;display:none}button,input,textarea{font:inherit}button{padding:8px 16px;border-radius:8px;color:white;background:#303844;border:1px solid #586474}input[type=range]{width:100%}textarea{width:100%;background:#282d34;color:white}small{color:#afb9c4}body.panorama #stage{width:100%;aspect-ratio:3/1}[hidden]{display:none!important}#pan-controls{padding:12px 0}#pan-controls label{display:block;margin-top:8px}#free-controls{padding:12px 0}#move-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#move-step{width:80px;background:#282d34;color:white;padding:5px}#drag-mode{background:#303844;color:white;padding:6px}#camera-coords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#camera-coords input{width:100%;background:#282d34;color:white;border:1px solid #586474;padding:6px}</style></head>
+<body><main><h1>BIKE TWO · 程序化样片</h1><div id="stage"><canvas id="end"></canvas></div><section><button id="play">播放</button> <span id="clock">加载中</span><input id="seek" aria-label="时间进度" type="range" min="0" max="34.8" step=".01" value="0">
+<button id="pan-toggle" aria-pressed="false">打开全景总览</button>
+<button id="free-toggle" aria-pressed="false">自由镜头</button>
+<div id="free-controls" hidden>
+<label>拖动方式 <select id="drag-mode"><option value="pan" selected>平移镜头</option><option value="rotate">旋转镜头</option></select></label>
+<small id="drag-help">左键拖动平移，右键拖动旋转，滚轮缩放。</small>
+<div id="move-buttons">
+<button data-camera-move="left">左移</button><button data-camera-move="right">右移</button>
+<button data-camera-move="forward">前进</button><button data-camera-move="back">后退</button>
+<button data-camera-move="up">上升</button><button data-camera-move="down">下降</button>
+</div>
+<label>每次移动距离 <input id="move-step" type="number" min=".01" max="100" step=".1" value="1"></label>
+<small>键盘 A/D 左右，W/S 前后，Q/E 升降。方向键也可移动。</small>
+<details><summary>精确设置镜头位置和朝向</summary><div id="camera-coords">
+<label>镜头 X<input id="cam-x" type="number" step=".1"></label><label>镜头 Y<input id="cam-y" type="number" step=".1"></label><label>镜头 Z<input id="cam-z" type="number" step=".1"></label>
+<label>目标 X<input id="aim-x" type="number" step=".1"></label><label>目标 Y<input id="aim-y" type="number" step=".1"></label><label>目标 Z<input id="aim-z" type="number" step=".1"></label>
+</div></details>
+<button id="capture-shot">拍摄当前画面</button> <button id="record-shot">开始录制</button>
+<small id="camera-status">录制时可拖动镜头，最长 30 秒。</small>
+</div>
+<div id="pan-controls" hidden><button id="pan-play">播放全景动效</button>
+<label for="pan-zoom">全景缩放 <span id="zoom-label">1.0×</span></label>
+<input id="pan-zoom" type="range" min="1" max="3" step=".1" value="1">
+<label for="pan-position">左右移动视野</label>
+<input id="pan-position" type="range" min="-1" max="1" step=".1" value="0"></div></section><section><a style="color:#a9cbff" href="sample.mp4">打开 30 秒视频（Safari 可播放）</a><br><small>由场景代码实时绘制，不使用原片画面作背景。选段和验收见同目录说明；本版未通过 90 分。</small><textarea id="note" placeholder="时间点修改意见"></textarea><button id="add">添加</button> <button id="copy">复制意见</button><ol id="notes"></ol></section></main><script>/*__BUNDLE__*/</script></body></html>

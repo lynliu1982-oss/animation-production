@@ -1,0 +1,13 @@
+{
+  "round": 9,
+  "status": "未通过90%，不锁定",
+  "video_sha256": "1e67ad4fd5f49e2c600196b5289974507d068ec28743c79723d33d5d9b3e99af",
+  "parameters_sha256": "a5bcc9aab71a1b9129a46325ca5ab88a98ce3d550f99d4922c13e5b578850b34",
+  "sample_count": 100,
+  "duration_seconds": 34.8,
+  "limitations": [
+    "并非全部建议均已实现",
+    "未完成逐项动态验收",
+    "无音轨"
+  ]
+}
