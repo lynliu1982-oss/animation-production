@@ -1,0 +1,58 @@
+{
+  "source": "",
+  "demo": "demo/index.html",
+  "alignment": {
+    "verified": false,
+    "evidence": []
+  },
+  "gates": {
+    "procedural_demo": false,
+    "playback": false,
+    "evidence_complete": false
+  },
+  "metrics": {
+    "visual_color": {
+      "score": null,
+      "evidence": [],
+      "reason": ""
+    },
+    "lighting": {
+      "score": null,
+      "evidence": [],
+      "reason": ""
+    },
+    "materials": {
+      "score": null,
+      "evidence": [],
+      "reason": ""
+    },
+    "camera_composition": {
+      "score": null,
+      "evidence": [],
+      "reason": ""
+    },
+    "motion_timing": {
+      "score": null,
+      "evidence": [],
+      "reason": ""
+    },
+    "effects": {
+      "score": null,
+      "evidence": [],
+      "reason": ""
+    },
+    "text_audio": {
+      "score": null,
+      "not_applicable": false,
+      "evidence": [],
+      "reason": ""
+    }
+  },
+  "differences": [],
+  "selection": {
+    "source_start": null,
+    "source_end": null,
+    "reason": "",
+    "candidates": []
+  }
+}

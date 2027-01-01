@@ -1,0 +1,17 @@
+{
+  "source": {"uri": "", "duration": null, "fps": null, "width": null, "height": null, "license": ""},
+  "shots": [
+    {
+      "id": "shot-001", "start": 0, "end": null, "transition": null,
+      "frames": [], "description": "", "composition": {},
+      "camera": {"projection": null, "position": null, "path": null, "fov": null, "focus": null},
+      "lighting": [], "materials": [], "motion": [], "effects": [],
+      "text": [], "audio": [], "implementation": [], "evidence": [], "unknowns": [], "checks": []
+    }
+  ],
+  "field_record_example": {
+    "field": "lighting.key.direction", "status": "unknown",
+    "value": null, "unit": null, "range": null, "confidence": null,
+    "evidence": [], "implementation": null, "validation": ""
+  }
+}

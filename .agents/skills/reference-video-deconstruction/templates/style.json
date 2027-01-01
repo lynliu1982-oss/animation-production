@@ -1,0 +1,21 @@
+{
+  "id": "",
+  "station": "",
+  "stationTitleEn": "",
+  "stationTitleZh": "",
+  "order": null,
+  "titleEn": "",
+  "titleZh": "",
+  "taglineEn": "",
+  "taglineZh": "",
+  "palette": [],
+  "bgm": null,
+  "bestForEn": [],
+  "bestForZh": [],
+  "demoTitleEn": "",
+  "demoTitleZh": "",
+  "duration": null,
+  "supports": [],
+  "tech": [],
+  "fps": null
+}
