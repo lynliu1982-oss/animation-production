@@ -1,13 +1,13 @@
-import * as THREE from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import {configureRenderer,createAsphalt,createReflection,createLighting} from '../../../core/styles/wet-street.js';
+import * as THREE from 'three';
 import assets from './asset-data.js';
 import {makeBike} from './bike-part.js';
 const W=800,H=1000,scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9ea48e);
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
-renderer.setSize(W,H);renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.94;
+renderer.setSize(W,H);configureRenderer(THREE,renderer);
 document.querySelector('#stage').appendChild(renderer.domElement);
 const camera=new THREE.PerspectiveCamera(41,W/H,.08,220);
 let seed=4107;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -20,7 +20,7 @@ function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h
 function tex(c,color=true){let t=new THREE.CanvasTexture(c);if(color)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 let maps=[];
 function load(key,x,y,color=false){let t=new THREE.TextureLoader().load(assets[key]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);t.anisotropy=8;if(color)t.colorSpace=THREE.SRGBColorSpace;maps.push(t);return t}
-let asphalt=new THREE.MeshPhysicalMaterial({clearcoat:.75,clearcoatRoughness:.16,color:0xb1b4b7,map:load('asphalt_03-color',42,5,true),normalMap:load('asphalt_03-normal',42,5),normalScale:new THREE.Vector2(.82,.82),roughnessMap:load('asphalt_03-rough',42,5),roughness:.48,metalness:.04});
+let asphalt=createAsphalt(THREE,load);
 // Extend the ground beyond the shot so the aerial view never exposes an empty background.
 let groundMap=asphalt.map.clone();groundMap.repeat.set(155,155);
 let groundNormal=asphalt.normalMap.clone();groundNormal.repeat.set(155,155);
@@ -28,62 +28,7 @@ let ground=mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial(
  color:0x85878a,map:groundMap,normalMap:groundNormal,normalScale:new THREE.Vector2(.55,.55),roughness:.82
 }),scene,false,true);ground.rotation.x=-Math.PI/2;ground.position.y=-.045;
 let road=mesh(new THREE.PlaneGeometry(165,20),asphalt,scene,false,true);road.rotation.x=-Math.PI/2;road.position.set(45,0,1.5);
-// Real scene reflection, attenuated and blurred by a spatially varying wetness field.
-const wetShader={
- name:'WetAsphaltReflection',
- uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},strength:{value:1},wetLevel:{value:0}},
- vertexShader:`
- uniform mat4 textureMatrix;
- varying vec4 vRef;
- varying vec2 vPlane;
- varying vec3 vWorld;
- void main(){
-   vRef=textureMatrix*vec4(position,1.0);
-   vPlane=position.xy;
-   vWorld=(modelMatrix*vec4(position,1.0)).xyz;
-   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
- }`,
- fragmentShader:`
- uniform sampler2D tDiffuse;
- uniform float strength;
- uniform float wetLevel;
- varying vec4 vRef;
- varying vec2 vPlane;
- varying vec3 vWorld;
- float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float noise2(vec2 p){
-   vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
-   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
-              mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
- }
- void main(){
-   vec2 p=vPlane;
-   float n=.60*noise2(p*.42)+.27*noise2(p*1.7)+.13*noise2(p*6.1);
-   float wet=smoothstep(.28,.70,n);
-   float grain=hash(floor(p*210.0));
-   vec2 uv=vRef.xy/vRef.w;
-   float blur=mix(.008,.0014,wet);
-   vec2 jitter=(vec2(grain,hash(floor(p*210.0)+4.2))-.5)*.0018;
-   uv+=jitter;
-   vec3 c=texture2D(tDiffuse,uv).rgb*.40;
-   c+=texture2D(tDiffuse,uv+vec2(blur,0)).rgb*.15;
-   c+=texture2D(tDiffuse,uv-vec2(blur,0)).rgb*.15;
-   c+=texture2D(tDiffuse,uv+vec2(0,blur*.55)).rgb*.15;
-   c+=texture2D(tDiffuse,uv-vec2(0,blur*.55)).rgb*.15;
-   float facing=clamp(normalize(cameraPosition-vWorld).y,0.0,1.0);
-   float fresnel=pow(1.0-facing,3.0);
-   float a=(.015+(.10+.48*wetLevel)*wet*wet)*(.45+.55*fresnel);
-   gl_FragColor=vec4(c,clamp(a*strength,0.0,0.85));
-   #include <tonemapping_fragment>
-   #include <colorspace_fragment>
- }`
-};
-let reflection=new Reflector(new THREE.PlaneGeometry(165,20),{
- textureWidth:384,textureHeight:480,multisample:0,clipBias:.002,shader:wetShader
-});
-reflection.rotation.x=-Math.PI/2;reflection.position.set(45,.016,1.5);
-reflection.material.transparent=true;reflection.material.depthWrite=false;
-reflection.renderOrder=1;scene.add(reflection);
+let reflection=createReflection(THREE,Reflector,scene,new THREE.PlaneGeometry(165,20),[45,.016,1.5]);
 let paving=new THREE.MeshStandardMaterial({color:0xbdbab2,map:load('concrete_pavement-color',65,2,true),normalMap:load('concrete_pavement-normal',65,2),normalScale:new THREE.Vector2(.82,.82),roughness:.9});
 box(45,.075,-5.1,168,.2,3.0,paving);box(45,.09,-3.55,168,.25,.18,mat(0x77736a,.8));
 let seam=mat(0x65625c,.95);
@@ -92,11 +37,7 @@ for(let z=-6.4;z<-3.7;z+=.8)box(45,.178,z,168,.002,.01,seam);
 let hedgeMat=new THREE.MeshStandardMaterial({map:load('leaves',48,1,true),color:0x81996b,roughness:1});
 box(45,1.05,-6.9,168,1.75,1.6,hedgeMat);
 let hedgeTop=mesh(new THREE.PlaneGeometry(168,1.6),hedgeMat);hedgeTop.rotation.x=-Math.PI/2;hedgeTop.position.set(45,1.932,-6.9);
-let raw=Uint8Array.from(atob(assets.hdr),c=>c.charCodeAt(0)).buffer,hd=new HDRLoader().parse(raw);
-let et=new THREE.DataTexture(hd.data,hd.width,hd.height,THREE.RGBAFormat,hd.type);et.mapping=THREE.EquirectangularReflectionMapping;et.colorSpace=hd.colorSpace;et.minFilter=et.magFilter=THREE.LinearFilter;et.flipY=hd.flipY;et.needsUpdate=true;
-let pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(et).texture;scene.environmentIntensity=.38;et.dispose();pm.dispose();
-scene.add(new THREE.HemisphereLight(0xcbd9ee,0x68665b,.65));
-let sun=new THREE.DirectionalLight(0xffe9c8,3.0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-13;sun.shadow.camera.right=13;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;sun.shadow.normalBias=.015;sun.shadow.bias=-.0002;scene.add(sun,sun.target);
+let sun=createLighting(THREE,HDRLoader,renderer,scene,assets.hdr);
 // Broad soft tree shadows, procedurally projected on the ground.
 let sc=canvas(512,512),sg=sc.getContext('2d');sg.fillStyle='rgba(0,0,0,0)';sg.fillRect(0,0,512,512);
 for(let k=0;k<95;k++){let cx=rand()*512,cy=rand()*512,r=12+rand()*42;
