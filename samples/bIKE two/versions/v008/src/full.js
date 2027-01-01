@@ -823,7 +823,7 @@ const zoomControl=document.querySelector('#pan-zoom'),positionControl=document.q
 const panToggle=document.querySelector('#pan-toggle'),panPlay=document.querySelector('#pan-play');
 const panControls=document.querySelector('#pan-controls');
 function updatePanCamera(){
- let z=Number(zoomControl.value),offset=Number(positionControl.value)*7*(1-1/z);
+ let z=Number(zoomControl.value),offset=Number(positionControl.value)*7/z;
  // Zoom the projection only. Moving the camera as well caused an exaggerated
  // change and made the horizontal framing difficult to control.
  panCamera.position.set(72+offset,22,19);panCamera.lookAt(72+offset,0,0);
@@ -940,7 +940,7 @@ let t=0,playing=false,last=performance.now();
 const seek=document.querySelector('#seek'),play=document.querySelector('#play');
 play.onclick=()=>{if(panorama)setPan(false);if(t>=34.8)t=0;playing=!playing;play.textContent=playing?'暂停':'播放'};
 seek.oninput=()=>{playing=false;play.textContent='播放';if(panorama){panTime=+seek.value;render(t)}else{t=+seek.value;render(t)}};
-let notes=[];document.querySelector('#add').onclick=()=>{let v=document.querySelector('#note').value.trim();if(!v)return;notes.push([t.toFixed(2),v]);let li=document.createElement('li');li.textContent=t.toFixed(2)+'s '+v;document.querySelector('#notes').appendChild(li);document.querySelector('#note').value=''};
+let notes=[];document.querySelector('#add').onclick=()=>{let v=document.querySelector('#note').value.trim();if(!v)return;let at=(panorama?panTime:t).toFixed(2);notes.push([at,v]);let li=document.createElement('li');li.textContent=at+'s '+v;document.querySelector('#notes').appendChild(li);document.querySelector('#note').value=''};
 document.querySelector('#copy').onclick=async()=>{let s=notes.map(n=>n[0]+'s '+n[1]).join('\n');try{await navigator.clipboard.writeText(s)}catch{document.querySelector('#note').value=s;document.querySelector('#note').select()}};
 document.querySelector('#pan-toggle').onclick=()=>{playing=false;play.textContent='播放';setPan(!panorama)};
 document.querySelector('#pan-play').onclick=()=>{
@@ -1007,7 +1007,7 @@ function setFree(on){
  if(on){
   let src=panorama?panCamera:camera;
   freeCamera.copy(src);freeCamera.aspect=panorama?3:.8;freeCamera.updateProjectionMatrix();
-  if(panorama)orbit.target.set(72+Number(positionControl.value)*7*(1-1/Number(zoomControl.value)),0,0);
+  if(panorama)orbit.target.set(72+Number(positionControl.value)*7/Number(zoomControl.value),0,0);
   else orbit.target.copy(src.position).addScaledVector(src.getWorldDirection(new THREE.Vector3()),4);
   freeMode=true;orbit.enabled=true;renderer.domElement.style.touchAction='none';orbit.update();
  }else{
