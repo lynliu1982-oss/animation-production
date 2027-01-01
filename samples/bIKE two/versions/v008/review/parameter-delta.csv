@@ -1,0 +1,16 @@
+﻿参数,第七轮,第八轮
+camera.introPositions[0][0],-1.55,-1.0
+camera.introPositions[0][1],0.53,0.7
+camera.introPositions[0][2],1.8,2.5
+camera.introTargets[0][0],-1.95,-1.2
+camera.introTargets[0][1],0.015,0.29
+road.dryRoughness,0.88,0.78
+road.dryClearcoat,0.06,0.1
+road.aggregate.tileMeters,,2.6
+road.aggregate.normalStrength,,0.72
+road.canopy.worldSize[0],,19
+road.canopy.worldSize[1],,11
+road.canopy.offset[0],,-0.02
+road.canopy.offset[1],,0.67
+road.canopy.threshold,,0.425
+road.canopy.penumbra,,0.13

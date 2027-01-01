@@ -1,0 +1,77 @@
+[
+  {
+    "parameter": "camera.introPositions[0][0]",
+    "before": -1.55,
+    "after": -1.0
+  },
+  {
+    "parameter": "camera.introPositions[0][1]",
+    "before": 0.53,
+    "after": 0.7
+  },
+  {
+    "parameter": "camera.introPositions[0][2]",
+    "before": 1.8,
+    "after": 2.5
+  },
+  {
+    "parameter": "camera.introTargets[0][0]",
+    "before": -1.95,
+    "after": -1.2
+  },
+  {
+    "parameter": "camera.introTargets[0][1]",
+    "before": 0.015,
+    "after": 0.29
+  },
+  {
+    "parameter": "road.dryRoughness",
+    "before": 0.88,
+    "after": 0.78
+  },
+  {
+    "parameter": "road.dryClearcoat",
+    "before": 0.06,
+    "after": 0.1
+  },
+  {
+    "parameter": "road.aggregate.tileMeters",
+    "before": null,
+    "after": 2.6
+  },
+  {
+    "parameter": "road.aggregate.normalStrength",
+    "before": null,
+    "after": 0.72
+  },
+  {
+    "parameter": "road.canopy.worldSize[0]",
+    "before": null,
+    "after": 19
+  },
+  {
+    "parameter": "road.canopy.worldSize[1]",
+    "before": null,
+    "after": 11
+  },
+  {
+    "parameter": "road.canopy.offset[0]",
+    "before": null,
+    "after": -0.02
+  },
+  {
+    "parameter": "road.canopy.offset[1]",
+    "before": null,
+    "after": 0.67
+  },
+  {
+    "parameter": "road.canopy.threshold",
+    "before": null,
+    "after": 0.425
+  },
+  {
+    "parameter": "road.canopy.penumbra",
+    "before": null,
+    "after": 0.13
+  }
+]

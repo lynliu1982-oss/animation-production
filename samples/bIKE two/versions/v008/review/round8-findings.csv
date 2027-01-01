@@ -1,0 +1,9 @@
+﻿问题,对比发现,修改方案,参数或代码,状态
+开场树影像贴纸,原先黑纹直接盖地面，枝干粗、重复,按世界坐标遮挡日光，加入多尺度叶影、半影和局部光池,road.canopy; src/road-detail.js,待连续画面对照
+路面像塑料,单一噪点，石粒与底料不分,生成底料、骨料、法线、粗糙度四层；颗粒尺度与法线强度独立,road.aggregate; road.dryRoughness; road.dryClearcoat,待对照颗粒大小与高光
+开场光影位置,原片背光亮区集中，开场没有同样的明暗分布,分开日光遮挡与环境光，局部暖光池及远景光束,src/road-detail.js:region; src/full.js:beam,光束仍为近似，待验证
+开场字形,平面文字叠层，边缘和投影不自然,改为倒角挤出文字、颗粒色面与侧面，调整倾角和机位,camera.introPositions; camera.introTargets; src/full.js:introText,字体与原片仍可能不同
+背景树篱,平直背景像一堵墙,增加景深感的远景叶簇和颜色变化,src/full.js:foliage,待验证，未做真实镜头景深
+车身质感,车架与轮胎仍有塑料感,本轮路面光照会影响观感，但车漆未独立重建,bike.paintRoughness; src/bike-part.js,未解决，后续单独调整车漆
+播放器与跳格,辉光、球轨迹与布局仍不贴原片,本轮未单独修改，保留逐项重做方案,motion.disc; motion.hop,未解决
+雨后与全景,反射亮区和空间布局仍不贴原片,本轮未重建反射与布局，需继续按关键帧核对,road.wetWindow; overview.layout,未解决

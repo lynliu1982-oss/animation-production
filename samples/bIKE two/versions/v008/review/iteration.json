@@ -1,0 +1,15 @@
+{
+  "round": 8,
+  "status": "未通过90%，不锁定",
+  "video_sha256": "14530656145fd7b8e31f1c55dee58bbe8053035ad383c2a74c867e7bf4315703",
+  "parameters_sha256": "7b1a9d67de8128517963d940dbf273f4b141e5454e78b39eb569b22013163e62",
+  "issues": 91,
+  "changed_parameter_values": 15,
+  "duration": 30,
+  "fps": 24,
+  "limitations": [
+    "未逐项通过连续动作验收",
+    "像素指标不等于风格分",
+    "无音轨"
+  ]
+}
