@@ -26,3 +26,6 @@ scripts/extract.py 用 ffmpeg/ffprobe 抽帧和生成候选切点；scripts/vali
 
 ## 强制样片与评分
 每次正式拆片必须交付可运行的程序化 demo/index.html，不是仅文字、截图或播放原视频。原片不超过 30 秒则等长重建；超过 30 秒则选最复杂的连续 30 秒，不默认开头。记录选段依据和原片起止，保持同步、同画幅，不拉伸。用同一段原片重建，再做同步对照。根据 [相似度评分](references/similarity.md) 逐项评分。100 分表示在已检查范围内未发现偏差；达到 90 分才合格，低于 90 分必须回到拆片，修正字段和实现后重做样片再评，直到达标。无法继续时报告阻碍，不伪造分数。无法播放、没有程序化样片、证据缺失或未完成评分均不得判合格。不得凭空填写高分。原片隐藏参数仍可能无法唯一确定。
+
+## 每轮参数与方法必须沉淀
+按 [迭代账本](references/iteration-memory.md) 保存每轮新增、修改、淘汰的参数及规则，记录旧值、新值、原因、失败帧、代码版本和评分。不得覆盖历史或仅留下最终视频。合格后用 scripts/replay_ledger.py 回放生成 accepted-parameters.json，并整理 METHOD.md；以后从通过的快照和方法开始，不从零猜。模板见 templates/iteration-ledger.json 和 templates/method.md。
