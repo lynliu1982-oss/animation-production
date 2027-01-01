@@ -1,0 +1,55 @@
+{
+  "selection": {
+    "original_duration": 34.8,
+    "source_start": 0.8,
+    "source_end": 30.8,
+    "reason": "保留自行车、粉笔、立体字、雨与全景，舍弃低复杂度片尾。"
+  },
+  "alignment": {
+    "verified": true,
+    "evidence": "selection.md；compare.py 按原片时间减 0.8 秒取样。"
+  },
+  "gates": {
+    "procedural_demo": true,
+    "playback": true,
+    "evidence_complete": false
+  },
+  "metrics": {
+    "visual_color": {
+      "score": 65,
+      "reason": "减弱干路面反光，但色彩仍偏冷。",
+      "evidence": "versions/v002/comparison.jpg"
+    },
+    "lighting": {
+      "score": 51,
+      "reason": "清漆减弱，树影与太阳位置仍不同。",
+      "evidence": "versions/v002/comparison.jpg"
+    },
+    "materials": {
+      "score": 52,
+      "reason": "干湿区分改善，粉笔及车漆仍不够接近。",
+      "evidence": "versions/v002/comparison.jpg"
+    },
+    "camera_composition": {
+      "score": 46,
+      "reason": "镜头变近但若干场景偏离中心，全景未对齐。",
+      "evidence": "versions/v002/comparison.jpg"
+    },
+    "motion_timing": {
+      "score": 53,
+      "reason": "有动作，但若干场景内容与原片不符。",
+      "evidence": "versions/v002/comparison.jpg"
+    },
+    "effects": {
+      "score": 60,
+      "reason": "雨线和涟漪存在，密度与高光不同。",
+      "evidence": "versions/v002/comparison.jpg"
+    },
+    "text_audio": {
+      "score": 58,
+      "reason": "文字位置仍有偏差；未验证音频。",
+      "evidence": "versions/v002/comparison.jpg"
+    }
+  },
+  "note": "人工近似评审分，非机器测得百分比。音轨未验证，动态连续性仍需复核，未通过。"
+}

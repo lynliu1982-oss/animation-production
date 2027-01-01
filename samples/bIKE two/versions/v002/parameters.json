@@ -1,0 +1,203 @@
+{
+  "scope": "implementation estimates, not original engine settings",
+  "sourceInterval": [
+    0.8,
+    30.8
+  ],
+  "parameters": [
+    {
+      "id": "camera.fov",
+      "value": 41,
+      "sourceTime": "0.8–28",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.trackHeight",
+      "value": 4.7,
+      "sourceTime": "3.7–27",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.trackDistance",
+      "value": 5.9,
+      "sourceTime": "3.7–27",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.targetHeight",
+      "value": 0.22,
+      "sourceTime": "3.7–27",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.targetZ",
+      "value": 0.28,
+      "sourceTime": "3.7–27",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.introPath",
+      "value": "chalk → wheel → full bike",
+      "sourceTime": "0.8–2.55",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.summerDistance",
+      "value": 4.85,
+      "sourceTime": "9.1–10.7",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.summerHeight",
+      "value": 1.65,
+      "sourceTime": "9.1–10.7",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.overviewPosition",
+      "value": [
+        65,
+        36,
+        21
+      ],
+      "sourceTime": "28–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.overviewTarget",
+      "value": [
+        60,
+        0,
+        0
+      ],
+      "sourceTime": "28–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.overviewRoll",
+      "value": -0.18,
+      "sourceTime": "28–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "camera.overviewFov",
+      "value": 48,
+      "sourceTime": "28–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "road.dryRoughness",
+      "value": 0.88,
+      "sourceTime": "0.8–26",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "road.dryClearcoat",
+      "value": 0.06,
+      "sourceTime": "0.8–26",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "road.dryClearcoatRoughness",
+      "value": 0.48,
+      "sourceTime": "0.8–26",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "road.dryMetalness",
+      "value": 0.01,
+      "sourceTime": "0.8–26",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "road.wetRoughness",
+      "value": 0.48,
+      "sourceTime": "26–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "road.wetClearcoat",
+      "value": 0.75,
+      "sourceTime": "26–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "reflection.dryWetLevel",
+      "value": 0.04,
+      "sourceTime": "0.8–26",
+      "code": "src/full.js updateWeather()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "sun.relativePosition",
+      "value": [
+        -6,
+        14,
+        -9
+      ],
+      "sourceTime": "0.8–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "sun.dryIntensity",
+      "value": 2.35,
+      "sourceTime": "0.8–26",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "sun.wetIntensity",
+      "value": 3,
+      "sourceTime": "26–30.8",
+      "code": "src/full.js render()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "renderer.exposure",
+      "value": 0.94,
+      "sourceTime": "0.8–30.8",
+      "code": "render/wet-street.js",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "texture.seed",
+      "value": 4107,
+      "sourceTime": "0.8–30.8",
+      "code": "src/full.js",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "rain.count",
+      "value": 1600,
+      "sourceTime": "26.25–29.35",
+      "code": "src/full.js updateWeather()",
+      "status": "inferred implementation"
+    },
+    {
+      "id": "rain.ringCount",
+      "value": 200,
+      "sourceTime": "26.25–29.35",
+      "code": "src/full.js updateWeather()",
+      "status": "inferred implementation"
+    }
+  ]
+}

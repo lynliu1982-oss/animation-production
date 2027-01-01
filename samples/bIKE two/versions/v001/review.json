@@ -1,0 +1,55 @@
+{
+  "selection": {
+    "original_duration": 34.8,
+    "source_start": 0.8,
+    "source_end": 30.8,
+    "reason": "保留自行车、粉笔、立体字、雨与全景，舍弃低复杂度片尾。"
+  },
+  "alignment": {
+    "verified": true,
+    "evidence": "selection.md；compare.py 按原片时间减 0.8 秒取样。"
+  },
+  "gates": {
+    "procedural_demo": true,
+    "playback": true,
+    "evidence_complete": false
+  },
+  "metrics": {
+    "visual_color": {
+      "score": 58,
+      "reason": "色彩方向接近，路面偏暗绿。",
+      "evidence": "versions/v001/comparison.jpg"
+    },
+    "lighting": {
+      "score": 38,
+      "reason": "早段路面强反光，与原片粗糙路面不符。",
+      "evidence": "versions/v001/comparison.jpg"
+    },
+    "materials": {
+      "score": 43,
+      "reason": "粉笔偏硬管，车漆偏塑料。",
+      "evidence": "versions/v001/comparison.jpg"
+    },
+    "camera_composition": {
+      "score": 39,
+      "reason": "主体偏小，镜头和原片错位。",
+      "evidence": "versions/v001/comparison.jpg"
+    },
+    "motion_timing": {
+      "score": 43,
+      "reason": "动效起落和原片节奏不齐。",
+      "evidence": "versions/v001/comparison.jpg"
+    },
+    "effects": {
+      "score": 48,
+      "reason": "雨与颗粒较简化。",
+      "evidence": "versions/v001/comparison.jpg"
+    },
+    "text_audio": {
+      "score": 54,
+      "reason": "文字大小和位置有差异；未验证音频。",
+      "evidence": "versions/v001/comparison.jpg"
+    }
+  },
+  "note": "人工近似评审分，非机器测得百分比。音轨未验证，动态连续性仍需复核，未通过。"
+}

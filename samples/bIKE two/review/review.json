@@ -1,0 +1,55 @@
+{
+  "selection": {
+    "original_duration": 34.8,
+    "source_start": 0.8,
+    "source_end": 30.8,
+    "reason": "保留自行车、粉笔、立体字、雨与全景，舍弃低复杂度片尾。"
+  },
+  "alignment": {
+    "verified": true,
+    "evidence": "selection.md；compare.py 按原片时间减 0.8 秒取样。"
+  },
+  "gates": {
+    "procedural_demo": true,
+    "playback": true,
+    "evidence_complete": false
+  },
+  "metrics": {
+    "visual_color": {
+      "score": 71,
+      "reason": "色彩接近但自然光色仍有差异。",
+      "evidence": "review/comparison.jpg"
+    },
+    "lighting": {
+      "score": 54,
+      "reason": "湿地高光、树影仍与原片不同。",
+      "evidence": "review/comparison.jpg"
+    },
+    "materials": {
+      "score": 55,
+      "reason": "车漆、粉笔与路面微纹理仍不一致。",
+      "evidence": "review/comparison.jpg"
+    },
+    "camera_composition": {
+      "score": 61,
+      "reason": "全景和花朵取景有修正，尚未完全对齐。",
+      "evidence": "review/comparison.jpg"
+    },
+    "motion_timing": {
+      "score": 59,
+      "reason": "桥梁、人形与花的时序已重调，仍未完全吻合。",
+      "evidence": "review/comparison.jpg"
+    },
+    "effects": {
+      "score": 62,
+      "reason": "雨与飞溅仍比原片简化。",
+      "evidence": "review/comparison.jpg"
+    },
+    "text_audio": {
+      "score": 61,
+      "reason": "文字与原片仍有差异；无音轨验证。",
+      "evidence": "review/comparison.jpg"
+    }
+  },
+  "note": "人工近似评审分，非机器测得百分比。音轨未验证，动态连续性仍需复核，未通过。"
+}

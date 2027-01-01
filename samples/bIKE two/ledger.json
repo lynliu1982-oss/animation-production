@@ -1,0 +1,1756 @@
+{
+  "source_id": "https://drive.google.com/file/d/13XsqShKZxP0CyaAZvFNB4hHXWfXSWu7_/view",
+  "selection": {
+    "source_start": 0.8,
+    "source_end": 30.8
+  },
+  "rounds": [
+    {
+      "id": "v001",
+      "based_on": null,
+      "parameterCount": 26,
+      "score": 45.7,
+      "review": "versions/v001/review.json",
+      "sample": "versions/v001/sample.mp4",
+      "implementation": "versions/v001/full.js",
+      "changes": [
+        {
+          "id": "camera.fov",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 41,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–28",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.introPath",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": "single close-to-wide",
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–2.55",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewFov",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 55,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewPosition",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              73,
+              48,
+              11
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewRoll",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewTarget",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              56,
+              0,
+              0
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.summerDistance",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 6.15,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 9.1–10.7",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.summerHeight",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 2.05,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 9.1–10.7",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.targetHeight",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.12,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.targetZ",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.55,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.trackDistance",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 9,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.trackHeight",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 7,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "rain.count",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 1600,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 26.25–29.35",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "rain.ringCount",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 200,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 26.25–29.35",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "reflection.dryWetLevel",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.18,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "renderer.exposure",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.94,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–30.8",
+            "implementation": "render/wet-street.js"
+          }
+        },
+        {
+          "id": "road.dryClearcoat",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.75,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryClearcoatRoughness",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.16,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryMetalness",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.04,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryRoughness",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.48,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.wetClearcoat",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.75,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 26–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.wetRoughness",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.48,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 26–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "sun.dryIntensity",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 3,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "sun.relativePosition",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": "moving x+8 / intro -3",
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "sun.wetIntensity",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 3,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 26–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "texture.seed",
+          "op": "add",
+          "reason": "首轮重建估计",
+          "evidence": "evidence/measurements.json; versions/v001/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 4107,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–30.8",
+            "implementation": "src/full.js"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v002",
+      "based_on": "v001",
+      "parameterCount": 26,
+      "score": 54.85,
+      "review": "versions/v002/review.json",
+      "sample": "versions/v002/sample.mp4",
+      "implementation": "versions/v002/full.js",
+      "changes": [
+        {
+          "id": "camera.introPath",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": "single close-to-wide",
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–2.55",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": "chalk → wheel → full bike",
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–2.55",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewFov",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 55,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 48,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewPosition",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": [
+              73,
+              48,
+              11
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": [
+              65,
+              36,
+              21
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewRoll",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": -0.18,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewTarget",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": [
+              56,
+              0,
+              0
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": [
+              60,
+              0,
+              0
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.summerDistance",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 6.15,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 9.1–10.7",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 4.85,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 9.1–10.7",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.summerHeight",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 2.05,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 9.1–10.7",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 1.65,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 9.1–10.7",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.targetHeight",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.12,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.22,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.targetZ",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.55,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.28,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.trackDistance",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 9,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 5.9,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.trackHeight",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 7,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 4.7,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "reflection.dryWetLevel",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.18,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.04,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryClearcoat",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.75,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.06,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryClearcoatRoughness",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.16,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.48,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryMetalness",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.04,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.01,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "road.dryRoughness",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.48,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 0.88,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "sun.dryIntensity",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 3,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": 2.35,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–26",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "sun.relativePosition",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v002/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": "moving x+8 / intro -3",
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": [
+              -6,
+              14,
+              -9
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–30.8",
+            "implementation": "src/full.js"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v003",
+      "based_on": "v002",
+      "parameterCount": 26,
+      "score": 59.3,
+      "review": "versions/v003/review.json",
+      "sample": "versions/v003/sample.mp4",
+      "implementation": "versions/v003/full.js",
+      "changes": [
+        {
+          "id": "camera.focusTrack",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              [
+                0,
+                0
+              ],
+              [
+                3.55,
+                0
+              ],
+              [
+                4.4,
+                7
+              ],
+              [
+                5.7,
+                14
+              ],
+              [
+                6.8,
+                14
+              ],
+              [
+                8.2,
+                21
+              ],
+              [
+                9.2,
+                28
+              ],
+              [
+                10,
+                28
+              ],
+              [
+                11,
+                35
+              ],
+              [
+                12.5,
+                42
+              ],
+              [
+                14.3,
+                49
+              ],
+              [
+                15.2,
+                49
+              ],
+              [
+                16.8,
+                56
+              ],
+              [
+                18,
+                61
+              ],
+              [
+                19.7,
+                66
+              ],
+              [
+                21.5,
+                73
+              ],
+              [
+                23.3,
+                80
+              ],
+              [
+                24.8,
+                86
+              ],
+              [
+                26,
+                93
+              ],
+              [
+                27.8,
+                93
+              ],
+              [
+                29.5,
+                70
+              ],
+              [
+                30.6,
+                45
+              ],
+              [
+                34.8,
+                45
+              ]
+            ],
+            "unit": "source seconds, station x",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.introPath",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": "chalk → wheel → full bike",
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–2.55",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": "chalk lettering → wheel → full bike",
+            "unit": "path rule",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0.8–2.55",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.shotPoses",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              [
+                0,
+                1.1,
+                4.7,
+                5.9,
+                0
+              ],
+              [
+                3.55,
+                1.1,
+                4.7,
+                5.9,
+                -0.12
+              ],
+              [
+                4.4,
+                1.8,
+                3.8,
+                4.8,
+                0.3
+              ],
+              [
+                5.7,
+                1.1,
+                3.7,
+                4.9,
+                -0.12
+              ],
+              [
+                6.8,
+                1.1,
+                3.7,
+                4.9,
+                -0.12
+              ],
+              [
+                8.2,
+                1.4,
+                4.4,
+                5.4,
+                0.1
+              ],
+              [
+                9.2,
+                0,
+                1.65,
+                4.85,
+                -0.025
+              ],
+              [
+                10,
+                0,
+                1.65,
+                4.85,
+                -0.025
+              ],
+              [
+                11,
+                1.7,
+                3.8,
+                4.7,
+                0.25
+              ],
+              [
+                12.5,
+                1.4,
+                4.0,
+                5.0,
+                -0.2
+              ],
+              [
+                14.3,
+                0,
+                2.6,
+                3.6,
+                0
+              ],
+              [
+                15.2,
+                0,
+                2.6,
+                3.6,
+                0
+              ],
+              [
+                16.8,
+                1.2,
+                4.4,
+                5.5,
+                -0.18
+              ],
+              [
+                18,
+                1.5,
+                4.6,
+                5.8,
+                -0.1
+              ],
+              [
+                19.7,
+                1.2,
+                4.4,
+                5.1,
+                -0.12
+              ],
+              [
+                21.5,
+                1.3,
+                3.6,
+                4.7,
+                -0.1
+              ],
+              [
+                23.3,
+                0,
+                3.0,
+                4.0,
+                0
+              ],
+              [
+                24.8,
+                1.1,
+                4.0,
+                4.8,
+                -0.1
+              ],
+              [
+                26,
+                1.1,
+                4.2,
+                5.0,
+                -0.08
+              ],
+              [
+                27.8,
+                1.1,
+                6.0,
+                7.5,
+                -0.12
+              ]
+            ],
+            "unit": "seconds, x offset, height, z, roll radians",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0–27.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.targetHeight",
+          "op": "retire",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.22,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.targetZ",
+          "op": "retire",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 0.28,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.trackDistance",
+          "op": "retire",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 5.9,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.trackHeight",
+          "op": "retire",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": 4.7,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.7–27",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "scene.design42",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": "DESIGN.md outline and Bakery / Books / Flowers tags",
+            "unit": "scene rule",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 12.5",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "scene.hyper61",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v003/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": "Summer / HTML code / ruler on ground",
+            "unit": "scene rule",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 18",
+            "implementation": "src/full.js"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v004",
+      "based_on": "v003",
+      "parameterCount": 30,
+      "score": 60.75,
+      "review": "versions/v004/review.json",
+      "sample": "demo/sample.mp4",
+      "implementation": "src/full.js",
+      "changes": [
+        {
+          "id": "camera.flowerTargetLift",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": 0.55,
+            "unit": "scene units",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 13.9–16.1",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewPosition",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": [
+              65,
+              36,
+              21
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": [
+              76,
+              30,
+              19
+            ],
+            "unit": "scene units",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewRoll",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": -0.18,
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": -0.12,
+            "unit": "radians",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.overviewTarget",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": [
+              60,
+              0,
+              0
+            ],
+            "unit": "scene units / as specified in code",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": [
+              72,
+              0,
+              0
+            ],
+            "unit": "scene units",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 28–30.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "camera.shotPoses",
+          "op": "update",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "before": {
+            "kind": "parameter",
+            "value": [
+              [
+                0,
+                1.1,
+                4.7,
+                5.9,
+                0
+              ],
+              [
+                3.55,
+                1.1,
+                4.7,
+                5.9,
+                -0.12
+              ],
+              [
+                4.4,
+                1.8,
+                3.8,
+                4.8,
+                0.3
+              ],
+              [
+                5.7,
+                1.1,
+                3.7,
+                4.9,
+                -0.12
+              ],
+              [
+                6.8,
+                1.1,
+                3.7,
+                4.9,
+                -0.12
+              ],
+              [
+                8.2,
+                1.4,
+                4.4,
+                5.4,
+                0.1
+              ],
+              [
+                9.2,
+                0,
+                1.65,
+                4.85,
+                -0.025
+              ],
+              [
+                10,
+                0,
+                1.65,
+                4.85,
+                -0.025
+              ],
+              [
+                11,
+                1.7,
+                3.8,
+                4.7,
+                0.25
+              ],
+              [
+                12.5,
+                1.4,
+                4.0,
+                5.0,
+                -0.2
+              ],
+              [
+                14.3,
+                0,
+                2.6,
+                3.6,
+                0
+              ],
+              [
+                15.2,
+                0,
+                2.6,
+                3.6,
+                0
+              ],
+              [
+                16.8,
+                1.2,
+                4.4,
+                5.5,
+                -0.18
+              ],
+              [
+                18,
+                1.5,
+                4.6,
+                5.8,
+                -0.1
+              ],
+              [
+                19.7,
+                1.2,
+                4.4,
+                5.1,
+                -0.12
+              ],
+              [
+                21.5,
+                1.3,
+                3.6,
+                4.7,
+                -0.1
+              ],
+              [
+                23.3,
+                0,
+                3.0,
+                4.0,
+                0
+              ],
+              [
+                24.8,
+                1.1,
+                4.0,
+                4.8,
+                -0.1
+              ],
+              [
+                26,
+                1.1,
+                4.2,
+                5.0,
+                -0.08
+              ],
+              [
+                27.8,
+                1.1,
+                6.0,
+                7.5,
+                -0.12
+              ]
+            ],
+            "unit": "seconds, x offset, height, z, roll radians",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0–27.8",
+            "implementation": "src/full.js"
+          },
+          "after": {
+            "kind": "parameter",
+            "value": [
+              [
+                0,
+                1.1,
+                4.7,
+                5.9,
+                -0.4
+              ],
+              [
+                3.55,
+                1.1,
+                4.7,
+                5.9,
+                -0.4
+              ],
+              [
+                4.4,
+                1.8,
+                3.8,
+                4.8,
+                0.3
+              ],
+              [
+                5.7,
+                1.1,
+                3.7,
+                4.9,
+                -0.12
+              ],
+              [
+                6.8,
+                1.1,
+                3.7,
+                4.9,
+                -0.12
+              ],
+              [
+                8.2,
+                1.4,
+                4.4,
+                5.4,
+                0.1
+              ],
+              [
+                9.2,
+                0,
+                1.65,
+                4.85,
+                -0.025
+              ],
+              [
+                10,
+                0,
+                1.65,
+                4.85,
+                -0.025
+              ],
+              [
+                11,
+                1.7,
+                3.8,
+                4.7,
+                0.25
+              ],
+              [
+                12.5,
+                1.4,
+                4.0,
+                5.0,
+                -0.2
+              ],
+              [
+                14.3,
+                0,
+                3.3,
+                4.4,
+                0
+              ],
+              [
+                15.2,
+                0,
+                3.3,
+                4.4,
+                0
+              ],
+              [
+                16.8,
+                1.2,
+                4.4,
+                5.5,
+                -0.18
+              ],
+              [
+                18,
+                1.5,
+                4.6,
+                5.8,
+                -0.1
+              ],
+              [
+                19.7,
+                1.2,
+                4.4,
+                5.1,
+                -0.12
+              ],
+              [
+                21.5,
+                1.3,
+                3.6,
+                4.7,
+                -0.1
+              ],
+              [
+                23.3,
+                0,
+                3.0,
+                4.0,
+                0
+              ],
+              [
+                24.8,
+                1.1,
+                4.0,
+                4.8,
+                -0.1
+              ],
+              [
+                26,
+                1.1,
+                4.2,
+                5.0,
+                -0.08
+              ],
+              [
+                27.8,
+                1.1,
+                6.0,
+                7.5,
+                -0.12
+              ]
+            ],
+            "unit": "seconds, x offset, height, z, roll radians",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 0–27.8",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "motion.bridge",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              3.5,
+              0.45,
+              3.83,
+              0.18,
+              3.88,
+              0.07,
+              0.2,
+              4.1,
+              0.24
+            ],
+            "unit": "seconds; stagger per source",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 3.5–4.4",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "motion.figures",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              4.9,
+              0.08,
+              0.65
+            ],
+            "unit": "start seconds, stagger seconds, duration seconds",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 4.9–6.1",
+            "implementation": "src/full.js"
+          }
+        },
+        {
+          "id": "motion.flower",
+          "op": "add",
+          "reason": "依据同时间码对照，修正光影、构图或场景内容。",
+          "evidence": "evidence/measurements.json; versions/v004/comparison.jpg",
+          "after": {
+            "kind": "parameter",
+            "value": [
+              14.28,
+              0.62,
+              14.4,
+              0.45,
+              14.65,
+              0.35
+            ],
+            "unit": "start and duration seconds",
+            "status": "inferred",
+            "scope": "BIKE TWO",
+            "evidence": "evidence/measurements.json; source 14.28–15.2",
+            "implementation": "src/full.js"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bike-two",
+  "station": "03-ai-tech",
+  "stationTitleEn": "AI Workflows & Tech Reviews",
+  "stationTitleZh": "AI 工作流与科技横评",
+  "order": 134,
+  "titleEn": "Wet Street Chalk Motion",
+  "titleZh": "街道粉笔立体动效",
+  "taglineEn": "A continuous camera follows colorful chalk objects on an asphalt street.",
+  "taglineZh": "连续运镜穿过沥青街道，彩色粉笔图形从地面逐渐立起。",
+  "palette": [
+    "#46423C",
+    "#2A2825",
+    "#91B7FF",
+    "#FF527E",
+    "#FFBA39",
+    "#F2E550",
+    "#66D47D",
+    "#61C6F1",
+    "#A085ED"
+  ],
+  "bgm": null,
+  "bestForEn": [
+    "Creative coding showcases",
+    "Chalk-to-3D motion studies"
+  ],
+  "bestForZh": [
+    "创意编程展示",
+    "粉笔到立体的动效研究"
+  ],
+  "demoTitleEn": "BIKE TWO",
+  "demoTitleZh": "自行车样片第二版",
+  "duration": 34.8,
+  "fps": 24,
+  "supports": [
+    "4:5"
+  ],
+  "tech": [
+    "Three.js / WebGL procedural reconstruction",
+    "Canvas 2D grain and lettering",
+    "Spatial wet-road reflection shader",
+    "Time-driven geometry and particle animation",
+    "Chromium and FFmpeg export"
+  ]
+}

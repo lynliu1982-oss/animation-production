@@ -1,0 +1,377 @@
+[
+  {
+    "sourceTime": 0.8,
+    "frameApprox": 48,
+    "file": "000.8.jpg",
+    "rgbMedian": [
+      70.0,
+      66.0,
+      60.0
+    ],
+    "lumaP10P50P90": [
+      23.2,
+      66.4,
+      159.0
+    ]
+  },
+  {
+    "sourceTime": 1.5,
+    "frameApprox": 90,
+    "file": "001.5.jpg",
+    "rgbMedian": [
+      65.0,
+      67.0,
+      55.0
+    ],
+    "lumaP10P50P90": [
+      25.2,
+      66.0,
+      150.7
+    ]
+  },
+  {
+    "sourceTime": 2.5,
+    "frameApprox": 150,
+    "file": "002.5.jpg",
+    "rgbMedian": [
+      62.0,
+      55.0,
+      55.0
+    ],
+    "lumaP10P50P90": [
+      36.6,
+      56.6,
+      76.1
+    ]
+  },
+  {
+    "sourceTime": 3.7,
+    "frameApprox": 222,
+    "file": "003.7.jpg",
+    "rgbMedian": [
+      61.0,
+      55.0,
+      55.0
+    ],
+    "lumaP10P50P90": [
+      35.4,
+      56.3,
+      72.6
+    ]
+  },
+  {
+    "sourceTime": 4.4,
+    "frameApprox": 264,
+    "file": "004.4.jpg",
+    "rgbMedian": [
+      75.0,
+      65.0,
+      65.0
+    ],
+    "lumaP10P50P90": [
+      53.6,
+      67.2,
+      95.1
+    ]
+  },
+  {
+    "sourceTime": 5.7,
+    "frameApprox": 342,
+    "file": "005.7.jpg",
+    "rgbMedian": [
+      68.0,
+      61.0,
+      61.0
+    ],
+    "lumaP10P50P90": [
+      50.3,
+      62.4,
+      121.3
+    ]
+  },
+  {
+    "sourceTime": 6.8,
+    "frameApprox": 408,
+    "file": "006.8.jpg",
+    "rgbMedian": [
+      69.0,
+      61.0,
+      61.0
+    ],
+    "lumaP10P50P90": [
+      49.3,
+      63.1,
+      127.6
+    ]
+  },
+  {
+    "sourceTime": 8.2,
+    "frameApprox": 492,
+    "file": "008.2.jpg",
+    "rgbMedian": [
+      77.0,
+      68.0,
+      65.0
+    ],
+    "lumaP10P50P90": [
+      58.1,
+      70.0,
+      142.1
+    ]
+  },
+  {
+    "sourceTime": 9.2,
+    "frameApprox": 552,
+    "file": "009.2.jpg",
+    "rgbMedian": [
+      71.0,
+      64.0,
+      60.0
+    ],
+    "lumaP10P50P90": [
+      39.6,
+      64.7,
+      108.3
+    ]
+  },
+  {
+    "sourceTime": 10,
+    "frameApprox": 600,
+    "file": "010.0.jpg",
+    "rgbMedian": [
+      77.0,
+      69.0,
+      65.0
+    ],
+    "lumaP10P50P90": [
+      42.7,
+      70.0,
+      158.0
+    ]
+  },
+  {
+    "sourceTime": 11,
+    "frameApprox": 660,
+    "file": "011.0.jpg",
+    "rgbMedian": [
+      75.0,
+      68.0,
+      65.0
+    ],
+    "lumaP10P50P90": [
+      55.7,
+      69.0,
+      139.8
+    ]
+  },
+  {
+    "sourceTime": 12.5,
+    "frameApprox": 750,
+    "file": "012.5.jpg",
+    "rgbMedian": [
+      71.0,
+      64.0,
+      61.0
+    ],
+    "lumaP10P50P90": [
+      55.8,
+      65.8,
+      130.5
+    ]
+  },
+  {
+    "sourceTime": 14.3,
+    "frameApprox": 858,
+    "file": "014.3.jpg",
+    "rgbMedian": [
+      70.0,
+      65.0,
+      61.0
+    ],
+    "lumaP10P50P90": [
+      33.7,
+      65.2,
+      150.0
+    ]
+  },
+  {
+    "sourceTime": 15,
+    "frameApprox": 900,
+    "file": "015.0.jpg",
+    "rgbMedian": [
+      73.0,
+      68.0,
+      63.0
+    ],
+    "lumaP10P50P90": [
+      33.4,
+      68.0,
+      154.2
+    ]
+  },
+  {
+    "sourceTime": 16.8,
+    "frameApprox": 1008,
+    "file": "016.8.jpg",
+    "rgbMedian": [
+      52.0,
+      49.0,
+      50.0
+    ],
+    "lumaP10P50P90": [
+      30.8,
+      49.8,
+      101.7
+    ]
+  },
+  {
+    "sourceTime": 18,
+    "frameApprox": 1080,
+    "file": "018.0.jpg",
+    "rgbMedian": [
+      71.0,
+      62.0,
+      63.0
+    ],
+    "lumaP10P50P90": [
+      33.6,
+      64.2,
+      129.6
+    ]
+  },
+  {
+    "sourceTime": 19.7,
+    "frameApprox": 1182,
+    "file": "019.7.jpg",
+    "rgbMedian": [
+      67.0,
+      59.0,
+      59.0
+    ],
+    "lumaP10P50P90": [
+      36.1,
+      60.8,
+      129.4
+    ]
+  },
+  {
+    "sourceTime": 21.5,
+    "frameApprox": 1290,
+    "file": "021.5.jpg",
+    "rgbMedian": [
+      70.0,
+      64.0,
+      65.0
+    ],
+    "lumaP10P50P90": [
+      50.8,
+      65.4,
+      167.4
+    ]
+  },
+  {
+    "sourceTime": 23.3,
+    "frameApprox": 1398,
+    "file": "023.3.jpg",
+    "rgbMedian": [
+      72.0,
+      66.0,
+      64.0
+    ],
+    "lumaP10P50P90": [
+      30.9,
+      66.6,
+      160.3
+    ]
+  },
+  {
+    "sourceTime": 24.8,
+    "frameApprox": 1488,
+    "file": "024.8.jpg",
+    "rgbMedian": [
+      66.0,
+      59.0,
+      59.0
+    ],
+    "lumaP10P50P90": [
+      40.9,
+      60.6,
+      131.5
+    ]
+  },
+  {
+    "sourceTime": 26,
+    "frameApprox": 1560,
+    "file": "026.0.jpg",
+    "rgbMedian": [
+      57.0,
+      52.0,
+      52.0
+    ],
+    "lumaP10P50P90": [
+      30.6,
+      53.3,
+      136.3
+    ]
+  },
+  {
+    "sourceTime": 27,
+    "frameApprox": 1620,
+    "file": "027.0.jpg",
+    "rgbMedian": [
+      51.0,
+      52.0,
+      59.0
+    ],
+    "lumaP10P50P90": [
+      26.8,
+      52.6,
+      129.6
+    ]
+  },
+  {
+    "sourceTime": 28,
+    "frameApprox": 1680,
+    "file": "028.0.jpg",
+    "rgbMedian": [
+      60.0,
+      55.0,
+      46.0
+    ],
+    "lumaP10P50P90": [
+      30.4,
+      55.3,
+      157.9
+    ]
+  },
+  {
+    "sourceTime": 29.5,
+    "frameApprox": 1770,
+    "file": "029.5.jpg",
+    "rgbMedian": [
+      101.0,
+      83.0,
+      80.0
+    ],
+    "lumaP10P50P90": [
+      38.1,
+      87.0,
+      195.5
+    ]
+  },
+  {
+    "sourceTime": 30.7,
+    "frameApprox": 1842,
+    "file": "030.7.jpg",
+    "rgbMedian": [
+      49.0,
+      39.0,
+      31.0
+    ],
+    "lumaP10P50P90": [
+      22.3,
+      41.0,
+      131.9
+    ]
+  }
+]

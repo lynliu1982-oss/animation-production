@@ -1,0 +1,127 @@
+[
+  {
+    "sourceTime": 0.8,
+    "demoTime": 0.0,
+    "meanAbsoluteRGBError": 64.37
+  },
+  {
+    "sourceTime": 1.5,
+    "demoTime": 0.7,
+    "meanAbsoluteRGBError": 50.2
+  },
+  {
+    "sourceTime": 2.5,
+    "demoTime": 1.7,
+    "meanAbsoluteRGBError": 28.15
+  },
+  {
+    "sourceTime": 3.7,
+    "demoTime": 2.9,
+    "meanAbsoluteRGBError": 24.64
+  },
+  {
+    "sourceTime": 4.4,
+    "demoTime": 3.6,
+    "meanAbsoluteRGBError": 34.68
+  },
+  {
+    "sourceTime": 5.7,
+    "demoTime": 4.9,
+    "meanAbsoluteRGBError": 37.66
+  },
+  {
+    "sourceTime": 6.8,
+    "demoTime": 6.0,
+    "meanAbsoluteRGBError": 38.83
+  },
+  {
+    "sourceTime": 8.2,
+    "demoTime": 7.4,
+    "meanAbsoluteRGBError": 40.51
+  },
+  {
+    "sourceTime": 9.2,
+    "demoTime": 8.4,
+    "meanAbsoluteRGBError": 46.67
+  },
+  {
+    "sourceTime": 10,
+    "demoTime": 9.2,
+    "meanAbsoluteRGBError": 47.53
+  },
+  {
+    "sourceTime": 11,
+    "demoTime": 10.2,
+    "meanAbsoluteRGBError": 42.18
+  },
+  {
+    "sourceTime": 12.5,
+    "demoTime": 11.7,
+    "meanAbsoluteRGBError": 37.36
+  },
+  {
+    "sourceTime": 14.3,
+    "demoTime": 13.5,
+    "meanAbsoluteRGBError": 41.27
+  },
+  {
+    "sourceTime": 15,
+    "demoTime": 14.2,
+    "meanAbsoluteRGBError": 45.76
+  },
+  {
+    "sourceTime": 16.8,
+    "demoTime": 16.0,
+    "meanAbsoluteRGBError": 29.36
+  },
+  {
+    "sourceTime": 18,
+    "demoTime": 17.2,
+    "meanAbsoluteRGBError": 37.15
+  },
+  {
+    "sourceTime": 19.7,
+    "demoTime": 18.9,
+    "meanAbsoluteRGBError": 34.38
+  },
+  {
+    "sourceTime": 21.5,
+    "demoTime": 20.7,
+    "meanAbsoluteRGBError": 46.73
+  },
+  {
+    "sourceTime": 23.3,
+    "demoTime": 22.5,
+    "meanAbsoluteRGBError": 45.08
+  },
+  {
+    "sourceTime": 24.8,
+    "demoTime": 24.0,
+    "meanAbsoluteRGBError": 40.73
+  },
+  {
+    "sourceTime": 26,
+    "demoTime": 25.2,
+    "meanAbsoluteRGBError": 37.89
+  },
+  {
+    "sourceTime": 27,
+    "demoTime": 26.2,
+    "meanAbsoluteRGBError": 38.0
+  },
+  {
+    "sourceTime": 28,
+    "demoTime": 27.2,
+    "meanAbsoluteRGBError": 40.54
+  },
+  {
+    "sourceTime": 29.5,
+    "demoTime": 28.7,
+    "meanAbsoluteRGBError": 63.15
+  },
+  {
+    "sourceTime": 30.7,
+    "demoTime": 29.9,
+    "meanAbsoluteRGBError": 35.6
+  }
+]
