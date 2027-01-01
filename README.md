@@ -13,3 +13,7 @@
 3. 让 Agent 读取通用 Skill 和所选样片，按原始需求制作并自行对照验收。
 
 当前 GitHub Pages 发布的是自行车样片预览，不会自动发布其他影片。需要发布新影片时再配置对应入口。
+
+## 新增：摩托车拆解
+[源码与说明](films/motorcycle-exploded/README.md) · [HTML 预览](https://lynliu1982-oss.github.io/animation-production/films/motorcycle-exploded/)
+共享视觉实现位于 [core/styles/wet-street.js](core/styles/wet-street.js)。它由 Back 样片与摩托车短片共同调用；通用工作流 Skill 仍保持风格中立。

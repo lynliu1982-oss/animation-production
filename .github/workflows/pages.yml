@@ -1,4 +1,4 @@
-name: Deploy bicycle sample to GitHub Pages
+name: Deploy animation previews to GitHub Pages
 on:
   push:
     branches: [main]
@@ -25,6 +25,14 @@ jobs:
         working-directory: samples/bike-light-preview
       - run: npm run build
         working-directory: samples/bike-light-preview
+      - run: npm ci
+        working-directory: films/motorcycle-exploded
+      - run: npm run build
+        working-directory: films/motorcycle-exploded
+      - name: Include motorcycle preview
+        run: |
+          mkdir -p samples/bike-light-preview/dist/films/motorcycle-exploded
+          cp films/motorcycle-exploded/dist/index.html samples/bike-light-preview/dist/films/motorcycle-exploded/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
