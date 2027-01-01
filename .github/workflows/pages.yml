@@ -1,4 +1,4 @@
-name: Deploy preview to GitHub Pages
+name: Deploy bicycle sample to GitHub Pages
 on:
   push:
     branches: [main]
@@ -20,12 +20,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: samples/bike-light-preview/package-lock.json
       - run: npm ci
+        working-directory: samples/bike-light-preview
       - run: npm run build
+        working-directory: samples/bike-light-preview
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: samples/bike-light-preview/dist
   deploy:
     if: github.event.repository.private == false
     environment:
