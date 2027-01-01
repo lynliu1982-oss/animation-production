@@ -50,6 +50,7 @@
   },
   "differences": [],
   "selection": {
+    "original_duration": null,
     "source_start": null,
     "source_end": null,
     "reason": "",
