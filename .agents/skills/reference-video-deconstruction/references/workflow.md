@@ -24,5 +24,8 @@ analysis/<id>/versions/v001/：原片证据帧、参数与代码路径、技术�
 ## 6. 通过后固定
 锁定通过的参数、代码/资源版本、适用范围和评分，输出 accepted-parameters.json、METHOD.md、ledger.json、最终样片及对照。以后新项目从通过版本开始。未能验证时如实报告。
 
-## 四项交付检查
-每次验收同时核对 [四项交付约定](four-part-delivery.md)：STYLE.md、可运行 demo、能逐帧导出及质检的实际入口、能指导 Agent 使用这套产物的 Skill。逐项记录通过或无法验证。不得把只有文档的导出方案写成已实现。
+
+## 最终交付两部分
+1. styles/<id>/：STYLE.md、style.json、可运行 demo/index.html 及必要依赖。原片证据、关键帧、各轮参数、对照评分、ledger 和 METHOD 作为样板的支持资料保存，不能丢失。
+2. 渲染导出工具：可执行的逐帧渲染、视频编码和必要质检入口。优先复用已有工具；缺适配时补齐。通用导出能力不等于全局画风代码，特定视觉实现放在对应样片。
+不要求每次重新制作 Skill 或库说明文档。用已有 Skill 指挥流程。详见 deliverables.md。
