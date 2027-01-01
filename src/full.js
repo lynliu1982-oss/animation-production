@@ -31,7 +31,7 @@ let road=mesh(new THREE.PlaneGeometry(165,20),asphalt,scene,false,true);road.rot
 // Real scene reflection, attenuated and blurred by a spatially varying wetness field.
 const wetShader={
  name:'WetAsphaltReflection',
- uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},strength:{value:1}},
+ uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},strength:{value:1},wetLevel:{value:0}},
  vertexShader:`
  uniform mat4 textureMatrix;
  varying vec4 vRef;
@@ -46,6 +46,7 @@ const wetShader={
  fragmentShader:`
  uniform sampler2D tDiffuse;
  uniform float strength;
+ uniform float wetLevel;
  varying vec4 vRef;
  varying vec2 vPlane;
  varying vec3 vWorld;
@@ -71,7 +72,7 @@ const wetShader={
    c+=texture2D(tDiffuse,uv-vec2(0,blur*.55)).rgb*.15;
    float facing=clamp(normalize(cameraPosition-vWorld).y,0.0,1.0);
    float fresnel=pow(1.0-facing,3.0);
-   float a=(.035+.36*wet*wet)*(.45+.55*fresnel);
+   float a=(.015+(.10+.48*wetLevel)*wet*wet)*(.45+.55*fresnel);
    gl_FragColor=vec4(c,clamp(a*strength,0.0,0.85));
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
@@ -129,17 +130,79 @@ function group(x,z=0){let g=new THREE.Group();scene.add(g);g.position.set(x,0,z)
 function stroke(points,r,m,p){for(let i=1;i<points.length;i++)rod(points[i-1],points[i],r,m,p)}
 function curve(points,r,m,p){return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),32,r,8,false),m,p)}
 function sphere(x,y,z,a,b,c,m,p){let o=mesh(new THREE.SphereGeometry(1,20,12),m,p);o.position.set(x,y,z);o.scale.set(a,b,c);return o}
-let stations=[],motions=[],animatedStations=new Set();
+let stations=[],motions=[],animatedStations=new Set(),sceneTime=0;
 // A motion is evaluated from timeline time, so seeking is deterministic.
 function motion(stationX,start,duration,apply){
  animatedStations.add(stationX);motions.push({start,duration,apply});
 }
+// Reveal each physical chalk mark from its first point, rather than fading
+// a finished drawing in. Each segment keeps its original start point.
+function drawChalk(points,r,m,parent,x,start,duration){
+ let lengths=points.slice(1).map((p,i)=>p.distanceTo(points[i]));
+ let total=lengths.reduce((a,b)=>a+b,0),used=0;
+ lengths.forEach((len,i)=>{
+  let a=points[i],b=points[i+1],dir=b.clone().sub(a).normalize();
+  let o=mesh(new THREE.PlaneGeometry(r*2.6,len),new THREE.MeshBasicMaterial({
+   color:m.color, map:chalkDust,transparent:true,alphaTest:.16,side:THREE.DoubleSide,depthWrite:false
+  }),parent,false,false),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),dir);
+  let from=start+duration*used/total,span=duration*len/total;used+=len;
+  motion(x,from,Math.max(.025,span),p=>{
+   o.visible=p>.001;o.quaternion.copy(q);o.scale.y=Math.max(.001,p);
+   o.position.copy(a).addScaledVector(dir,len*p/2);
+  });
+ });
+}
+// Sparse pigment on transparent paper; the asphalt remains visible through it.
+const chalkDust=(()=>{
+ let c=canvas(128,256),ctx=c.getContext('2d'),im=ctx.createImageData(128,256);
+ for(let y=0;y<256;y++)for(let x=0;x<128;x++){
+  let i=(y*128+x)*4,edge=Math.abs(x-64)/64,n=rand();
+  im.data[i]=im.data[i+1]=im.data[i+2]=225+Math.floor(rand()*30);
+  im.data[i+3]=n<.22+edge**5*.65?0:Math.floor(100+rand()*155);
+ }ctx.putImageData(im,0,0);return tex(c);
+})();
 function applyMotions(time,overview){
+ sceneTime=time;
  for(let m of motions){
   let start=overview?Math.max(0,(m.start-2)*.17):m.start;
   let duration=overview?Math.max(.7,m.duration*.65):m.duration;
   m.apply(smooth(start,start+duration,time));
  }
+}
+// World-space rain, with short streaks and expanding impact rings on the road.
+// The same clock drives both the camera view and the panoramic view.
+const rainCount=1600,rainGeo=new THREE.BufferGeometry();
+const rainPos=new Float32Array(rainCount*6);
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3).setUsage(THREE.DynamicDrawUsage));
+const rainMat=new THREE.LineBasicMaterial({color:0xc8d9e9,transparent:true,opacity:0,depthWrite:false});
+const rainLines=new THREE.LineSegments(rainGeo,rainMat);rainLines.frustumCulled=false;scene.add(rainLines);
+const drops=Array.from({length:rainCount},()=>({x:rand(),z:rand(),y:rand(),v:.7+rand()*.6}));
+const ringGeo=new THREE.RingGeometry(.90,1,32);ringGeo.rotateX(-Math.PI/2);
+const ringMat=new THREE.MeshBasicMaterial({color:0xc0cbd3,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide});
+const rings=new THREE.InstancedMesh(ringGeo,ringMat,200);rings.frustumCulled=false;scene.add(rings);
+const impacts=Array.from({length:200},()=>({x:rand(),z:rand(),phase:rand()})),ringDummy=new THREE.Object3D();
+function updateWeather(time,wide,center){
+ let rain=smooth(26.25,26.85,time)*(1-smooth(28.3,29.35,time));
+ let wet=smooth(26.35,28.7,time);
+ reflection.material.uniforms.wetLevel.value=.18+.82*wet;
+ rainLines.visible=rings.visible=rain>.001;
+ if(rain<=.001)return;
+ let span=wide?110:18,origin=wide? -9:center-span/2;
+ rainMat.opacity=.48*rain;ringMat.opacity=.48*rain;
+ for(let i=0;i<rainCount;i++){
+  let d=drops[i],u=(d.y+time*d.v*1.65)%1;
+  let x=origin+d.x*span+u*.8,z=-3+d.z*11,y=(1-u)*7;
+  let k=i*6;rainPos[k]=x;rainPos[k+1]=y;rainPos[k+2]=z;
+  rainPos[k+3]=x-.025;rainPos[k+4]=y+.23*d.v;rainPos[k+5]=z;
+ }
+ rainGeo.attributes.position.needsUpdate=true;
+ for(let i=0;i<impacts.length;i++){
+  let d=impacts[i],u=(d.phase+time*(1.2+(i%5)*.12))%1;
+  let r=.008+u*.19,fade=1-u;
+  ringDummy.position.set(origin+d.x*span,.038+(i%3)*.0004,-3+d.z*10);
+  ringDummy.scale.set(r*fade**.25,1,r*fade**.25);ringDummy.updateMatrix();rings.setMatrixAt(i,ringDummy.matrix);
+ }
+ rings.instanceMatrix.needsUpdate=true;
 }
 function station(x,name,desc,fn){let g=group(x);fn(g,x);label(x,name,desc);stations.push(g);return g}
 let bike=makeBike(THREE,scene,mat,mesh,box,rod,torus,V);bike.bike.position.set(0,0,-.3);stations.push(bike.bike);
@@ -153,9 +216,17 @@ label(0,'sculta','a headless Blender your AI can drive');
 artPlane(-1.2,.9,3.2,.52,(g,w,h)=>{g.fillStyle='#91b7ff';g.font='italic .36px Georgia';g.fillText('a bicycle',.05,.39)});
 station(7,'cadcraft','draw a bridge from simple geometry',(g,x)=>{
  let m=chalkM[4];let pts=[V(-1.7,.04,0),V(-1.7,1.2,0),V(-.45,1.05,0),V(.6,.40,0),V(1.75,.06,0)];
- stroke(pts,.035,m,g);stroke([V(-1.7,.07,0),V(1.75,.07,0)],.025,m,g);
- for(let i=0;i<4;i++){let x=-1.7+i*.35;stroke([V(x,.08,0),V(x,1.2-i*.05,0),V(x+.35,.08,0)],.023,m,g)}
- rod(V(-1.7,.04,.35),V(1.75,.04,.35),.018,white,g);
+ let fillShape=new THREE.Shape();fillShape.moveTo(-1.7,.06);
+ for(let v of pts.slice(1))fillShape.lineTo(v.x,v.y);
+ fillShape.lineTo(-1.7,.06);
+ let fillGeo=new THREE.ShapeGeometry(fillShape),uv=fillGeo.attributes.uv,po=fillGeo.attributes.position;
+ for(let i=0;i<uv.count;i++)uv.setXY(i,(po.getX(i)+1.7)/3.45,po.getY(i)/1.2);
+ let fill=mesh(fillGeo,new THREE.MeshBasicMaterial({color:0x86b5e6,map:chalkDust,transparent:true,opacity:.48,side:THREE.DoubleSide,depthWrite:false}),g,false,false);
+ fill.position.z=-.014;motion(x,4.62,.38,p=>{fill.visible=p>.001;fill.scale.x=Math.max(.001,p);fill.position.x=-1.7*(1-p)});
+ drawChalk(pts,.035,m,g,x,3.65,.62);
+ drawChalk([V(-1.7,.07,0),V(1.75,.07,0)],.025,m,g,x,4.23,.22);
+ for(let i=0;i<4;i++){let xx=-1.7+i*.35;drawChalk([V(xx,.08,0),V(xx,1.2-i*.05,0),V(xx+.35,.08,0)],.023,m,g,x,4.36+i*.095,.19)}
+ drawChalk([V(-1.7,.04,.35),V(1.75,.04,.35)],.018,white,g,x,4.67,.27);
  artPlane(x,.8,2.6,.45,(c)=>{c.fillStyle='#eee8d8';c.font='.29px system-ui';c.fillText('──── 1200 ────',.05,.32)});
 });
 function person(p,x,col,height=1.1){let m=chalkM[col],h=height;
@@ -164,9 +235,15 @@ function person(p,x,col,height=1.1){let m=chalkM[col],h=height;
  stroke([V(x-.33,h*.65,0),V(x,h*.86,0),V(x+.32,h*.65,0)],.019,m,p);
  stroke([V(x-.28,.04,0),V(x,h*.47,0),V(x+.24,.04,0)],.021,m,p);
 }
-function rainbow(x,z,w=4){artPlane(x,z,w,.42,(g,W,H)=>{
+function rainbow(x,z,w=4){let strip=artPlane(x,z,w,.42,(g,W,H)=>{
  for(let i=0;i<6;i++){g.fillStyle=['#fa5894','#fca951','#e9e366','#72cd87','#66bce4','#9a7cdb'][i];g.fillRect(0,i*H/6,W,H/6+.006)}
-})}
+});
+ let starts={14:5.6,21:7.2,49:14.1,56:15.9,66:18.9,80:22.2};
+ let start=starts[x];if(start!==undefined)motion(x,start,.9,p=>{
+  strip.scale.x=Math.max(.001,p);strip.position.x=x-w*(1-p)/2;
+  strip.visible=p>.001;
+ });
+}
 station(14,'hairline','line figures that follow your pointer',(g,x)=>{
  for(let i=0;i<5;i++){let a=new THREE.Group();g.add(a);a.position.set(-1.25+i*.62,0,0);a.rotation.y=(i-2)*.13;person(a,0,[5,0,4,2,5][i],.9+rand()*.18);motion(x,5.5+i*.10,.9,p=>{a.rotation.x=(1-p)*1.42})}
  rainbow(x,-.9,4.6);
@@ -303,10 +380,20 @@ station(66,'matter-js','real-time physics in the browser',(g,x)=>{
   }
  });rainbow(x,-1.55,4.2);
 });
-station(61,'HyperFrames','time-based HTML video',(g)=>{
+station(61,'HyperFrames','time-based HTML video',(g,x)=>{
  rod(V(-1.7,.05,0),V(1.7,.05,0),.022,white,g);
  sphere(-.8,.08,0,.07,.07,.07,chalkM[1],g);
  for(let i=0;i<12;i++){let xx=-1.6+i*.28;rod(V(xx,.05,0),V(xx,.05,.10),.009,white,g)}
+ // The colorful equalizer rises behind the time ruler.
+ for(let i=0;i<24;i++){
+  let bar=new THREE.Group();g.add(bar);bar.position.set(-1.45+i*.125,.04,-.68);
+  let h=.22+.65*(.5+.5*Math.sin(i*1.63));
+  box(0,h/2,0,.095,h,.09,chalkM[Math.floor(i/4)%6],bar);
+  motion(x,17.85+i*.022,.58,p=>{
+   let beat=1+.12*Math.sin(i*.8+Math.max(0,sceneTime-18.5)*7);
+   bar.scale.y=Math.max(.001,p*beat);
+  });
+ }
 });
 station(80,'anatomy','isometric cutaways of real machines',(g)=>{
  box(0,.65,0,2.7,.88,.95,mat(0xb9578e,.78),g);
@@ -369,7 +456,7 @@ const panCamera=new THREE.OrthographicCamera(-55,55,18.333,-18.333,.1,400);
 panCamera.position.set(46,58,68);panCamera.lookAt(46,0,0);panCamera.rotateZ(-.12);
 function setPan(on){
  panorama=!!on;
- if(panorama){panTime=0;panPlaying=true;document.querySelector('#pan-play').textContent='暂停全景动效'}
+ if(panorama){panTime=0;panPlaying=true;playing=false;document.querySelector('#pan-play').textContent='暂停全景动效'}
  else {panPlaying=false}
  document.body.classList.toggle('panorama',panorama);
  renderer.setSize(panorama?1500:800,panorama?500:1000,false);
@@ -394,12 +481,12 @@ zoomControl.oninput=adjustPan;positionControl.oninput=adjustPan;
 function render(t){
  if(panorama){
   stations.forEach(g=>{g.visible=true;g.scale.y=1});
-  applyMotions(panTime,true);
+  applyMotions(panTime,false);updateWeather(panTime,true,46);
   bike.bike.position.x=0;for(let w of bike.wheels)w.rotation.z=0;
   for(let p of smoke)p.o.visible=false;
   sun.position.set(75,65,-43);sun.target.position.set(46,0,0);sun.intensity=3*look.sun;
   end.style.display='none';document.querySelector('#seek').value=t;
-  document.querySelector('#clock').textContent='全景总览 · '+panTime.toFixed(1)+' s';
+  document.querySelector('#clock').textContent='全景总览 · '+panTime.toFixed(1)+' / 34.8 s';
   renderer.render(scene,panCamera);return;
  }
  let x=sample(t),wide=smooth(27.3,30.2,t),intro=1-smooth(0,2.5,t);
@@ -422,7 +509,7 @@ function render(t){
  camera.position.lerp(overview.position,wide);camera.quaternion.slerp(overview.quaternion,wide);
  camera.fov=41+14*wide;camera.updateProjectionMatrix();
  sun.position.set(x+8-11*close,11-6*close,-9-1*close);sun.intensity=(3+2.5*close)*look.sun;sun.target.position.set(x,0,0);
- applyMotions(t,false);
+ applyMotions(t,false);updateWeather(t,false,x);
  end.style.opacity=String(smooth(30.7,31.8,t));end.style.display=t>=30.7?'block':'none';
  document.querySelector('#seek').value=t;document.querySelector('#clock').textContent=t.toFixed(2)+' / 34.80 s';
  renderer.render(scene,camera);
@@ -447,18 +534,18 @@ document.querySelector('#copy').onclick=async()=>{let s=notes.map(n=>n[0]+'s '+n
 document.querySelector('#pan-toggle').onclick=()=>{playing=false;play.textContent='播放';setPan(!panorama)};
 document.querySelector('#pan-play').onclick=()=>{
  if(!panorama)return;
- if(panTime>=6.5)panTime=0;
+ if(panTime>=34.8)panTime=0;
  panPlaying=!panPlaying;document.querySelector('#pan-play').textContent=panPlaying?'暂停全景动效':'播放全景动效';render(t);
 };
 function tick(now){
- let dt=Math.max(0,Math.min(.08,(now-last)/1000));
+ let dt=Math.max(0,Math.min(.25,(now-last)/1000));
  if(panorama&&panPlaying){
-  panTime=Math.min(6.5,panTime+dt);
-  if(panTime>=6.5){panPlaying=false;document.querySelector('#pan-play').textContent='重播全景动效'}
+  panTime=Math.min(34.8,panTime+dt);
+  if(panTime>=34.8){panPlaying=false;document.querySelector('#pan-play').textContent='重播全景动效'}
   render(t);
  }else if(playing){
   t=Math.min(34.8,t+dt);if(t>=34.8){playing=false;play.textContent='播放'}render(t)
  }
  last=now;requestAnimationFrame(tick)
 }
-function ready(){if(maps.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){window.renderAt=render;window.renderer=renderer;window.sceneReady=true;setPan(true);requestAnimationFrame(tick)}else setTimeout(ready,50)}ready();
+function ready(){if(maps.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){window.renderAt=render;window.renderer=renderer;window.sceneReady=true;setPan(false);playing=true;play.textContent='暂停';last=performance.now();requestAnimationFrame(tick)}else setTimeout(ready,50)}ready();
