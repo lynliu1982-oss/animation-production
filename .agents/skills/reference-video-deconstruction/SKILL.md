@@ -13,3 +13,6 @@ description: 按开源模板原字段拆参考视频，输出 STYLE.md、style.j
 - [迭代账本](references/iteration-memory.md) 记录每轮参数、生成样片、对照与失败原因。通过后锁定参数、实现版本和 METHOD.md。
 
 源片不可访问或真实参数不可确定时说明，不猜插件或灯光数值。未经授权不公开原片或截图。
+
+## 四项交付检查
+按 [四项交付约定](references/four-part-delivery.md) 核对风格说明、程序化样片、渲染导出入口和 Agent 调用指令。渲染风格属于样片，不建立全局画风；通用导出工具可复用。拆片 Skill 本身是复用的工作流程，不必每次复制一份。
