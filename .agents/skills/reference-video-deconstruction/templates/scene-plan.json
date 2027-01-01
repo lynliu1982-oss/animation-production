@@ -1,0 +1,15 @@
+{
+  "shot_id": "",
+  "source_range": {"start": null, "end": null, "fps": null},
+  "observations": [],
+  "representation": {"choice": null, "reason": "", "evidence": [], "status": "unknown"},
+  "assets": [],
+  "modeling": {"method": null, "scale_unit": null, "geometry": null, "uv": null, "rig": null},
+  "toolchain": {"engine": null, "version": null, "plugins": [], "licenses": [], "alternatives": []},
+  "render": {"camera": {}, "lighting": [], "materials": [], "textures": [], "effects": [], "compositing": [], "color_management": {}},
+  "animation": [],
+  "output": {"width": null, "height": null, "fps": null, "duration": null, "color_space": null},
+  "implementation": [],
+  "unknowns": [],
+  "checks": []
+}
