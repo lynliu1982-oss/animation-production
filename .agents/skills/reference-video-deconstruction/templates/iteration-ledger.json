@@ -1,6 +1,31 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_id": "",
-  "selection": {"start": null, "end": null},
-  "rounds": []
+  "selection": {
+    "start": null,
+    "end": null
+  },
+  "rounds": [],
+  "round_template": {
+    "id": "",
+    "based_on_round": null,
+    "source_review": {
+      "source_id": "",
+      "start": null,
+      "end": null,
+      "evidence": [],
+      "findings": [],
+      "failed_fields": []
+    },
+    "parameter_count": 0,
+    "parameter_delta": {
+      "added": 0,
+      "updated": 0,
+      "retired": 0
+    },
+    "implementation": "",
+    "review": "",
+    "score": null,
+    "changes": []
+  }
 }
