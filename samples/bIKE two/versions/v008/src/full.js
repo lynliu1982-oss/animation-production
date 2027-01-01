@@ -1,3 +1,4 @@
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {FontLoader} from 'three/addons/loaders/FontLoader.js';
 import chalkFont from './chalk-font.json';
 import P from './parameters.json';
@@ -816,31 +817,43 @@ function sample(t){let k=0;while(k<keys.length-2&&t>keys[k+1][0])k++;
 }
 function smooth(a,b,t){let u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)}
 let panorama=false,panPlaying=false,panTime=0;
+let freeMode=false,freeCamera=null,orbit=null,recorder=null,recordChunks=[],recordTimer=null;
 const panCamera=new THREE.PerspectiveCamera(45,3,.1,400);
-panCamera.position.set(72,22,19);panCamera.lookAt(72,0,0);
+const zoomControl=document.querySelector('#pan-zoom'),positionControl=document.querySelector('#pan-position');
+const panToggle=document.querySelector('#pan-toggle'),panPlay=document.querySelector('#pan-play');
+const panControls=document.querySelector('#pan-controls');
+function updatePanCamera(){
+ let z=Number(zoomControl.value),offset=Number(positionControl.value)*7*(1-1/z);
+ // Zoom the projection only. Moving the camera as well caused an exaggerated
+ // change and made the horizontal framing difficult to control.
+ panCamera.position.set(72+offset,22,19);panCamera.lookAt(72+offset,0,0);
+ panCamera.zoom=z;panCamera.updateProjectionMatrix();
+ document.querySelector('#zoom-label').textContent=z.toFixed(1)+'×';
+}
+function syncPanControls(){
+ panControls.hidden=!panorama;
+ panToggle.textContent=panorama?'切换镜头预览':'打开全景总览';
+ panToggle.setAttribute('aria-pressed',String(panorama));
+ panPlay.textContent=panPlaying?'暂停全景动效':(panTime>=34.8?'重播全景动效':'播放全景动效');
+}
 function setPan(on){
- panorama=!!on;
- if(panorama){panTime=0;panPlaying=true;playing=false;document.querySelector('#pan-play').textContent='暂停全景动效'}
- else {panPlaying=false}
+ let wasPan=panorama;panorama=!!on;
+ if(panorama&&!wasPan){panTime=t;panPlaying=true;playing=false}
+ if(!panorama){if(wasPan)t=panTime;panPlaying=false;playing=false}
+ document.querySelector('#play').textContent='播放';
  document.body.classList.toggle('panorama',panorama);
  renderer.setSize(panorama?1500:800,panorama?500:1000,false);
  renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';
+ if(freeCamera){freeCamera.aspect=panorama?3:.8;freeCamera.updateProjectionMatrix()}
  let extent=panorama?25:13;
  Object.assign(sun.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent});
  sun.shadow.camera.updateProjectionMatrix();
- document.querySelector('#pan-toggle').textContent=panorama?'切换镜头预览':'返回全景总览';
- render(t);
+ updatePanCamera();syncPanControls();render(t);
 }
 window.setPan=setPan;
-const zoomControl=document.querySelector('#pan-zoom'),positionControl=document.querySelector('#pan-position');
-function adjustPan(){
- let z=+zoomControl.value,offset=+positionControl.value*7*(1-1/z);
- panCamera.position.set(72+offset,22/z,19/z);panCamera.lookAt(72+offset,0,0);
- panCamera.zoom=z;panCamera.updateProjectionMatrix();
- document.querySelector('#zoom-label').textContent=z.toFixed(1)+'×';
- if(panorama)render(t);
-}
-zoomControl.oninput=adjustPan;positionControl.oninput=adjustPan;
+function adjustPan(){updatePanCamera();if(panorama)render(t)}
+zoomControl.addEventListener('input',adjustPan);
+positionControl.addEventListener('input',adjustPan);
 
 function render(t){
  restoreLayout();composite.style.display="none";window.frameCanvas=renderer.domElement;
@@ -850,9 +863,9 @@ function render(t){
   bike.bike.position.x=0;for(let w of bike.wheels)w.rotation.z=0;
   for(let p of smoke)p.o.visible=false;
   applyWorldLayout(1);sun.position.set(74.8,14,-6.1);sun.target.position.set(72,0,.2);sun.intensity=P.light.overviewIntensity*look.sun;
-  end.style.display='none';document.querySelector('#seek').value=t;
+  end.style.display='none';document.querySelector('#seek').value=panTime;
   document.querySelector('#clock').textContent='全景总览 · '+panTime.toFixed(1)+' / 34.8 s';
-  renderer.render(scene,panCamera);return;
+  renderer.render(scene,freeMode?freeCamera:panCamera);return;
  }
  let x=sample(t);currentFocus=x;let wide=smooth(...P.overview.transition,t),intro=1-smooth(0,2.5,t);
  let arrivals=new Map([[7,3.6],[14,5.7],[21,7.6],[28,9.1],[35,10.7],[42,12.1],[49,14.3],[56,16.2],[61,17.8],[66,19.2],[73,20.8],[80,22.5],[86,24.1],[93,26.0]]);
@@ -910,7 +923,7 @@ function render(t){
  applyMotions(t,false);updateWeather(t,false,fx);applyWorldLayout(wide);
  end.style.opacity=String(smooth(30.7,31.8,t));end.style.display=t>=30.7?'block':'none';
  document.querySelector('#seek').value=t;document.querySelector('#clock').textContent=t.toFixed(2)+' / 34.80 s';
- renderer.render(scene,camera);
+ renderer.render(scene,freeMode?freeCamera:camera);
 }
 const look={sun:1,environment:1,reflection:1,roughness:.48,shadow:.35,exposure:.94,paintRoughness:.32};
 window.getLook=()=>({...look});
@@ -926,25 +939,94 @@ window.setLook=(values)=>{
 let t=0,playing=false,last=performance.now();
 const seek=document.querySelector('#seek'),play=document.querySelector('#play');
 play.onclick=()=>{if(panorama)setPan(false);if(t>=34.8)t=0;playing=!playing;play.textContent=playing?'暂停':'播放'};
-seek.oninput=()=>{playing=false;play.textContent='播放';t=+seek.value;if(panorama)setPan(false);else render(t)};
+seek.oninput=()=>{playing=false;play.textContent='播放';if(panorama){panTime=+seek.value;render(t)}else{t=+seek.value;render(t)}};
 let notes=[];document.querySelector('#add').onclick=()=>{let v=document.querySelector('#note').value.trim();if(!v)return;notes.push([t.toFixed(2),v]);let li=document.createElement('li');li.textContent=t.toFixed(2)+'s '+v;document.querySelector('#notes').appendChild(li);document.querySelector('#note').value=''};
 document.querySelector('#copy').onclick=async()=>{let s=notes.map(n=>n[0]+'s '+n[1]).join('\n');try{await navigator.clipboard.writeText(s)}catch{document.querySelector('#note').value=s;document.querySelector('#note').select()}};
 document.querySelector('#pan-toggle').onclick=()=>{playing=false;play.textContent='播放';setPan(!panorama)};
 document.querySelector('#pan-play').onclick=()=>{
  if(!panorama)return;
  if(panTime>=34.8)panTime=0;
- panPlaying=!panPlaying;document.querySelector('#pan-play').textContent=panPlaying?'暂停全景动效':'播放全景动效';render(t);
+ panPlaying=!panPlaying;syncPanControls();render(t);
+};
+// A separate camera lets the user move without changing the authored shot path.
+const freeToggle=document.querySelector('#free-toggle'),freePanel=document.querySelector('#free-controls');
+const coords=['cam-x','cam-y','cam-z','aim-x','aim-y','aim-z'].map(id=>document.getElementById(id));
+const captureButton=document.querySelector('#capture-shot'),recordButton=document.querySelector('#record-shot');
+function showCameraCoords(){
+ if(!freeMode||!orbit)return;
+ let vals=[...freeCamera.position.toArray(),...orbit.target.toArray()];
+ coords.forEach((el,i)=>{if(document.activeElement!==el)el.value=vals[i].toFixed(2)});
+}
+function initFreeCamera(){
+ freeCamera=new THREE.PerspectiveCamera(41, .8,.08,400);
+ orbit=new OrbitControls(freeCamera,renderer.domElement);
+ orbit.enabled=false;orbit.enableDamping=false;orbit.minDistance=.35;orbit.maxDistance=100;
+ renderer.domElement.style.touchAction='auto';
+ orbit.addEventListener('change',()=>{if(freeMode){showCameraCoords();render(t)}});
+}
+function setFree(on){
+ if(on===freeMode)return;
+ if(!on&&recorder&&recorder.state==='recording')recorder.stop();
+ if(on){
+  let src=panorama?panCamera:camera;
+  freeCamera.copy(src);freeCamera.aspect=panorama?3:.8;freeCamera.updateProjectionMatrix();
+  if(panorama)orbit.target.set(72+Number(positionControl.value)*7*(1-1/Number(zoomControl.value)),0,0);
+  else orbit.target.copy(src.position).addScaledVector(src.getWorldDirection(new THREE.Vector3()),4);
+  freeMode=true;orbit.enabled=true;renderer.domElement.style.touchAction='none';orbit.update();
+ }else{
+  freeMode=false;orbit.enabled=false;renderer.domElement.style.touchAction='auto';
+ }
+ freePanel.hidden=!freeMode;freeToggle.textContent=freeMode?'退出自由镜头':'自由镜头';
+ zoomControl.disabled=positionControl.disabled=freeMode;
+ freeToggle.setAttribute('aria-pressed',String(freeMode));
+ showCameraCoords();render(t);
+}
+freeToggle.onclick=()=>setFree(!freeMode);
+coords.forEach(el=>el.addEventListener('change',()=>{
+ if(!freeMode)return;
+ let a=coords.map(e=>Number(e.value));
+ if(a.some(v=>!Number.isFinite(v)))return;
+ freeCamera.position.set(...a.slice(0,3));orbit.target.set(...a.slice(3));orbit.update();showCameraCoords();render(t);
+}));
+function downloadBlob(blob,name){
+ let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+captureButton.onclick=()=>{
+ if(!freeMode)return;render(t);
+ renderer.domElement.toBlob(b=>{if(b)downloadBlob(b,'bike-camera-shot.png')},'image/png');
+};
+recordButton.onclick=()=>{
+ if(!freeMode)return;
+ if(recorder&&recorder.state==='recording'){recorder.stop();return}
+ if(!renderer.domElement.captureStream||typeof MediaRecorder==='undefined'){
+  document.querySelector('#camera-status').textContent='当前浏览器不支持录制，请使用拍照。';return;
+ }
+ let stream=renderer.domElement.captureStream(24);
+ let mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
+ if(!mime){stream.getTracks().forEach(x=>x.stop());document.querySelector('#camera-status').textContent='当前浏览器不支持视频录制。';return}
+ try{
+  recordChunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});
+  recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
+  recorder.onstop=()=>{clearTimeout(recordTimer);stream.getTracks().forEach(x=>x.stop());
+   downloadBlob(new Blob(recordChunks,{type:mime}),mime.includes('mp4')?'bike-camera-shot.mp4':'bike-camera-shot.webm');
+   recordButton.textContent='开始录制';document.querySelector('#camera-status').textContent='镜头录制已保存。';recorder=null;
+  };
+  recorder.start();recordButton.textContent='停止并保存';document.querySelector('#camera-status').textContent='录制中，可拖动镜头，最长 30 秒。';
+  recordTimer=setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop()},30000);
+ }catch(e){stream.getTracks().forEach(x=>x.stop());document.querySelector('#camera-status').textContent='录制失败，请使用拍照。'}
 };
 function tick(now){
  let dt=Math.max(0,Math.min(.25,(now-last)/1000));
  if(panorama&&panPlaying){
   panTime=Math.min(34.8,panTime+dt);
-  if(panTime>=34.8){panPlaying=false;document.querySelector('#pan-play').textContent='重播全景动效'}
+  if(panTime>=34.8){panPlaying=false;syncPanControls()}
   render(t);
  }else if(playing){
   t=Math.min(34.8,t+dt);if(t>=34.8){playing=false;play.textContent='播放'}render(t)
  }
+ if(recorder&&recorder.state==='recording'&&!panPlaying&&!playing)render(t);
  last=now;requestAnimationFrame(tick)
 }
-function ready(){if(maps.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){window.renderAt=render;window.renderer=renderer;window.sceneReady=true;setPan(false);playing=false;play.textContent='播放';last=performance.now();requestAnimationFrame(tick)}else setTimeout(ready,50)}ready();
+function ready(){if(maps.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){window.renderAt=render;window.renderer=renderer;window.sceneReady=true;initFreeCamera();setPan(false);playing=false;play.textContent='播放';last=performance.now();requestAnimationFrame(tick)}else setTimeout(ready,50)}ready();
 
