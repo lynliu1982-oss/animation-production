@@ -1,0 +1,19 @@
+{
+  "round": 6,
+  "acceptance": "未通过90%基线，不锁定",
+  "video_sha256": "34d0fa8d6bd084a717f85cc6c730736573383b8f6997fc6934a7af43501fe040",
+  "parameters_sha256": "624d17c997362163aaf99934812f51e66763eeb01b3b44a6862b204a9fb9d4b0",
+  "duration_seconds": 30,
+  "fps": 24,
+  "resolution": [
+    480,
+    600
+  ],
+  "issue_count": 91,
+  "diagnostics": "compare/diagnostics.json",
+  "limitations": [
+    "仅抽帧视觉检查，未完整逐项动态核验",
+    "像素指标不是风格相似度",
+    "无音轨"
+  ]
+}

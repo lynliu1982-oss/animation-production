@@ -43,6 +43,14 @@ jobs:
           mkdir -p samples/bike-light-preview/dist/bike-two/v005
           cp "samples/bIKE two/versions/v005/demo/index.html" samples/bike-light-preview/dist/bike-two/v005/index.html
           cp "samples/bIKE two/versions/v005/demo/sample.mp4" samples/bike-light-preview/dist/bike-two/v005/sample.mp4
+      - name: Build BIKE TWO round six
+        run: |
+          cd "samples/bIKE two/versions/v006"
+          npm ci
+          npm run build
+          mkdir -p "$GITHUB_WORKSPACE/samples/bike-light-preview/dist/bike-two/v006"
+          cat video-parts/part-* > "$GITHUB_WORKSPACE/samples/bike-light-preview/dist/bike-two/v006/sample.mp4"
+          cp demo/index.html "$GITHUB_WORKSPACE/samples/bike-light-preview/dist/bike-two/v006/index.html"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
