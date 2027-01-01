@@ -201,16 +201,87 @@ station(21,'oil-ui','expressive UI components',(g,x)=>{
   motion(x,7.3+i*.22,1.05,p=>{card.rotation.x=-Math.PI*.46*p});
  }
 });
+// Solid, beveled chalk letters. The faces use diagonal wax/chalk strokes,
+// while the darker extruded edges and ground pigment remain separate.
 station(28,'bang-motion','kinetic typography in code',(g)=>{
- let letters='SUMMER',cols=[0,1,2,1,0,2];
- for(let i=0;i<6;i++){
-  let c=canvas(256,320),ctx=c.getContext('2d');ctx.font='900 242px Impact, Arial Black, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=['#fd548e','#ffab36','#efe052','#ffb83e','#f75e89','#ead45d'][i];ctx.fillText(letters[i],128,165);
-  for(let k=0;k<3000;k++){ctx.fillStyle='rgba(255,239,207,.25)';ctx.fillRect(rand()*256,rand()*320,1+rand()*3,1)}
-  let m=new THREE.MeshStandardMaterial({map:tex(c),transparent:true,alphaTest:.24,side:THREE.DoubleSide,roughness:.9});
-  let letter=new THREE.Group();g.add(letter);letter.position.set((i-2.5)*.62,.02,0);
-  for(let d=0;d<4;d++){let o=mesh(new THREE.PlaneGeometry(.78,1.05),m,letter);o.position.set(0,.53,d*.018)}
-  motion(28,8.9+i*.13,.85,p=>{letter.rotation.x=(1-p)*Math.PI/2;letter.position.y=.02+Math.sin(p*Math.PI)*.14});
+ const glyphs={
+  S:[['M',.94,.83],['C',.80,1.05,.28,1.06,.10,.83],['C',-.02,.65,.05,.47,.34,.40],['L',.62,.33],['C',.77,.28,.64,.15,.48,.17],['C',.33,.17,.23,.25,.14,.33],['L',.00,.12],['C',.19,-.06,.69,-.07,.90,.12],['C',1.10,.34,.98,.56,.69,.63],['L',.40,.70],['C',.25,.75,.38,.86,.54,.84],['C',.66,.84,.76,.79,.83,.73],['Z']],
+  U:[['M',.02,1],['L',.29,1],['L',.29,.34],['C',.29,.12,.71,.12,.71,.34],['L',.71,1],['L',.98,1],['L',.98,.30],['C',.98,-.10,.02,-.10,.02,.30],['Z']],
+  M:[['M',0,0],['L',0,1],['L',.29,1],['L',.50,.50],['L',.71,1],['L',1,1],['L',1,0],['L',.74,0],['L',.74,.57],['L',.55,.14],['L',.45,.14],['L',.26,.57],['L',.26,0],['Z']],
+  E:[['M',0,0],['L',0,1],['L',.96,1],['L',.96,.79],['L',.29,.79],['L',.29,.61],['L',.82,.61],['L',.82,.40],['L',.29,.40],['L',.29,.21],['L',.98,.21],['L',.98,0],['Z']],
+  R:[['M',0,0],['L',0,1],['L',.56,1],['C',1.03,1,1.09,.52,.74,.43],['L',1,0],['L',.68,0],['L',.45,.39],['L',.29,.39],['L',.29,0],['Z']]
+ };
+ function path(cmd,w,h,dx=0,dy=0,Path=THREE.Shape){
+  let sh=new Path();
+  for(let [op,...v] of cmd){
+   let pt=[];for(let j=0;j<v.length;j+=2)pt.push(dx+v[j]*w,dy+v[j+1]*h);
+   if(op==='M')sh.moveTo(...pt);else if(op==='L')sh.lineTo(...pt);
+   else if(op==='C')sh.bezierCurveTo(...pt);else sh.closePath();
+  }return sh;
  }
+ let rs=91317;function rnd(){rs=(rs*1664525+1013904223)>>>0;return rs/4294967296}
+ let colors=['#f34b8d','#ff9425','#f1dd26','#ef4c95','#ff9825','#f1df32'];
+ for(let [i,ch] of [...'SUMMER'].entries()){
+  let w=.57,h=.94,shape=path(glyphs[ch],w,h,-w/2,0);
+  if(ch==='R')shape.holes.push(path([['M',.29,.60],['L',.52,.60],['C',.75,.60,.75,.81,.52,.81],['L',.29,.81],['Z']],w,h,-w/2,0,THREE.Path));
+  let c=canvas(256,384),ctx=c.getContext('2d');
+  ctx.fillStyle=colors[i];ctx.fillRect(0,0,256,384);
+  // Broad diagonal strokes first, then broken fine chalk grain.
+  for(let j=0;j<135;j++){
+   let x=rnd()*330-40,y=rnd()*440-30;
+   ctx.strokeStyle=j%4===0?'rgba(255,249,183,.75)':'rgba(255,231,171,.42)';
+   ctx.lineWidth=2+rnd()*9;ctx.beginPath();ctx.moveTo(x,y);
+   ctx.lineTo(x+15+rnd()*40,y+22+rnd()*50);ctx.stroke();
+  }
+  for(let j=0;j<24000;j++){
+   ctx.fillStyle=j%3===0?'rgba(255,252,210,.32)':'rgba(68,42,34,.18)';
+   ctx.fillRect(rnd()*256,rnd()*384,.5+rnd()*2,.5+rnd()*2);
+  }
+  let faceTex=tex(c);let face=new THREE.MeshStandardMaterial({
+   map:faceTex,roughness:.93,bumpMap:faceTex,bumpScale:.009
+  });
+  let side=new THREE.MeshStandardMaterial({color:colors[i],map:grainTex,
+   roughness:.94,bumpMap:grainTex,bumpScale:.008});
+  side.color.multiplyScalar(.66);
+  let geo=new THREE.ExtrudeGeometry(shape,{depth:.18,bevelEnabled:true,bevelThickness:.013,
+   bevelSize:.012,bevelSegments:2,curveSegments:16});
+  let uv=geo.attributes.uv,pos=geo.attributes.position;
+  for(let group of geo.groups)if(group.materialIndex===0){
+   for(let k=group.start;k<group.start+group.count;k++)uv.setXY(k,(pos.getX(k)+w/2)/w,pos.getY(k)/h);
+  }
+  uv.needsUpdate=true;
+  let letter=new THREE.Group();g.add(letter);letter.position.set((i-2.5)*.65,.022,0);
+  let body=new THREE.Mesh(geo,[face,side]);body.castShadow=body.receiveShadow=true;letter.add(body);
+  // Thin pigment left on the asphalt, not a black duplicate shadow.
+  let stamp=canvas(128,192),sctx=stamp.getContext('2d');
+  sctx.font='900 145px Impact, Arial Black, sans-serif';sctx.textAlign='center';
+  sctx.fillStyle=colors[i];sctx.fillText(ch,64,147);
+  sctx.globalCompositeOperation='destination-out';
+  for(let k=0;k<5000;k++)sctx.fillRect(rnd()*128,rnd()*192,1+rnd()*2,1);
+  let mark=mesh(new THREE.PlaneGeometry(.64,.86),new THREE.MeshBasicMaterial({
+   map:tex(stamp),transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide
+  }),g,false,false);
+  mark.rotation.x=-Math.PI/2;mark.position.set((i-2.5)*.65,.027,.59);
+  motion(28,8.92+i*.13,.82,p=>{
+   letter.rotation.x=(1-p)*Math.PI/2-.08*Math.sin(Math.PI*p);
+   letter.position.y=.022+Math.sin(p*Math.PI)*(.10+i*.065);
+   mark.material.opacity=.32*p;
+  });
+  // Short, warm chalk puffs at the foot of each rising letter.
+  for(let j=0;j<7;j++){
+   let puff=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeMap,color:0xffda8b,
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+   g.add(puff);let dx=(rnd()-.5)*.46,dz=(rnd()-.5)*.32;
+   motion(28,9.45+i*.16,1.12,p=>{
+    puff.visible=p>.001&&p<.999;
+    puff.position.set((i-2.5)*.65+dx*(.5+p),.05+Math.sin(p*Math.PI)*.13,.19+dz+p*.16);
+    let r=.09+p*.26;puff.scale.set(r,r*.75,1);
+    puff.material.opacity=Math.sin(p*Math.PI)*.34;
+   });
+  }
+ }
+ // Preserve the deterministic random stream used by the rest of the sample.
+ for(let j=0;j<54000;j++)rand();
 });
 station(35,'bang-motion','kinetic typography in code',(g)=>{
  let m=[chalkM[4],chalkM[2],white];
@@ -443,12 +514,17 @@ function render(t){
  let target=V(x,.12,.55);
  let follow=bike.bike.position.x*(1-smooth(2.5,3.6,t));pos.x+=follow;target.x+=follow;
  pos.lerp(V(x+follow+1.1,1.65,2.65),close);target.lerp(V(x+follow-.45,.35,.08),close);
+ // Match the original SUMMER shot: low angle, entire word and pavement visible.
+ let summer=smooth(8.45,9.20,t)*(1-smooth(10.75,11.55,t));
+ pos.lerp(V(26.8+(t-9.5)*.55,2.05,6.15),summer);
+ target.lerp(V(28.0,.02,.25),summer);
+
  let overview=new THREE.PerspectiveCamera(55,W/H,.08,220);
  overview.position.set(73,48,11);overview.up.set(1,0,0);overview.lookAt(56,0,0);
  camera.position.copy(pos);camera.lookAt(target);
- camera.rotateZ(-.12*Math.cos(t*.57)-.055);
+ camera.rotateZ((-.12*Math.cos(t*.57)-.055)*(1-summer)-.025*summer);
  camera.position.lerp(overview.position,wide);camera.quaternion.slerp(overview.quaternion,wide);
- camera.fov=41+14*wide;camera.updateProjectionMatrix();
+ camera.fov=41+14*wide+5*summer;camera.updateProjectionMatrix();
  sun.position.set(x+8-11*close,11-6*close,-9-1*close);sun.intensity=(3+2.5*close)*look.sun;sun.target.position.set(x,0,0);
  applyMotions(t,false);updateWeather(t,false,x);
  end.style.opacity=String(smooth(30.7,31.8,t));end.style.display=t>=30.7?'block':'none';

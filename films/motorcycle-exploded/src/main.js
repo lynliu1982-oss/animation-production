@@ -16,7 +16,7 @@ document.querySelector('#stage').append(renderer.domElement);
 const camera=new T.PerspectiveCamera(38,W/H,.05,100);
 const pending=[];
 function load(key,x,y,color=false) {
- const tex=new T.TextureLoader().load(assets[key],()=>{},undefined,()=>{document.querySelector('#error').textContent='贴图加载失败，请重新打开页面。'});
+ const tex=new T.TextureLoader().load(assets[key],()=>{},undefined,()=>{document.querySelector('#error').textContent='贴图加载失败，请重新打开页面。';document.querySelector('#loading').hidden=true});
  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(x*.22,y*.65);tex.anisotropy=8;
  if(color)tex.colorSpace=T.SRGBColorSpace;pending.push(tex);return tex;
 }
@@ -134,6 +134,15 @@ function labels(e){
   c.dot.setAttribute('cx',x);c.dot.setAttribute('cy',y);
  }
 }
+// The default is a wide establishing view, not a detail shot. All assemblies
+// stay in frame throughout the entire explosion and reassembly.
+let viewMode='panorama';
+const viewButton=document.querySelector('#view-mode');
+viewButton.onclick=()=>{
+ viewMode=viewMode==='panorama'?'tracking':viewMode==='tracking'?'overview':'panorama';
+ viewButton.textContent={panorama:'全景镜头',tracking:'整车跟拍',overview:'全场俯视'}[viewMode]+' · 切换';
+ renderAt(now);
+};
 let now=0,playing=false,last=0;
 function renderAt(t){
  now=Math.max(0,Math.min(15,t));let e=explosion(now);
@@ -143,12 +152,28 @@ function renderAt(t){
   let q=smooth(2.4+delay,9.6+delay,now)*(1-smooth(11.8,14.5,now));
   g.position.copy(offset).multiplyScalar(q);
  });
- let orbit=-.58+now/15*1.10;
- let distance=4.55+e*2.0;
- // Camera travels continuously; foreground side reveals engine and exhaust.
- camera.position.set(Math.sin(orbit)*distance+e*.40,1.50+e*.92+Math.sin(now*.38)*.28,Math.cos(orbit)*distance);
- camera.lookAt(e*.12,.79+e*.32,e*.17);
- camera.rotateZ(-.035*Math.cos(now*.42));camera.updateMatrixWorld();
+ let orbit=-.48+now/15*.90;
+ if(viewMode==='panorama'){
+  // Pull back enough to include the street, pavement and the complete spread.
+  let distance=6.25+e*2.15;
+  let az=-.25+now/15*.40;
+  camera.fov=43;camera.updateProjectionMatrix();
+  let target=V(e*.10,.82+e*.22,-1.25);
+  camera.position.set(target.x+Math.sin(az)*distance,3.45+e*.65,
+    target.z+Math.cos(az)*distance);
+  camera.lookAt(target);
+ }else if(viewMode==='overview'){
+  // Fixed bird's-eye view of the entire designed street section.
+  camera.fov=48;camera.updateProjectionMatrix();
+  camera.position.set(1.5,12,11);camera.lookAt(0,0,-1.5);
+ }else{
+  // Closer tracking still contains the whole motorcycle and all assemblies.
+  let distance=4.55+e*2.0;
+  camera.fov=38;camera.updateProjectionMatrix();
+  camera.position.set(Math.sin(orbit)*distance+e*.40,1.50+e*.92+Math.sin(now*.38)*.28,Math.cos(orbit)*distance);
+  camera.lookAt(e*.12,.79+e*.32,e*.17);
+ }
+ camera.rotateZ(viewMode==='tracking'?-.035*Math.cos(now*.42):0);camera.updateMatrixWorld();
  sun.position.set(3.5+Math.sin(now*.22),8,-5);sun.target.position.set(0,0,0);
  renderer.render(scene,camera);labels(e);
  document.querySelector('#seek').value=now;
@@ -165,8 +190,13 @@ function ready(){
  if(pending.every(t=>t.image&&t.image.complete&&t.image.naturalWidth)){
   window.sceneReady=true;document.querySelector('#loading').hidden=true;
   renderAt(0);playing=true;play.textContent='暂停';last=performance.now();requestAnimationFrame(tick);
- }else setTimeout(ready,80)
+ }else if(!document.querySelector('#error').textContent) setTimeout(ready,80)
 }
 ready();
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;play.textContent='播放'}last=performance.now()});
+
+renderer.domElement.addEventListener('webglcontextlost',ev=>{
+ ev.preventDefault();playing=false;play.textContent='播放';
+ document.querySelector('#error').textContent='图形渲染已暂停，请刷新页面重新加载。';
+});
