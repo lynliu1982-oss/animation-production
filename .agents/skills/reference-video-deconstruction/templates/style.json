@@ -3,19 +3,18 @@
   "station": "",
   "stationTitleEn": "",
   "stationTitleZh": "",
-  "order": null,
+  "order": 0,
   "titleEn": "",
   "titleZh": "",
   "taglineEn": "",
   "taglineZh": "",
   "palette": [],
-  "bgm": null,
+  "bgm": "",
   "bestForEn": [],
   "bestForZh": [],
   "demoTitleEn": "",
   "demoTitleZh": "",
-  "duration": null,
+  "duration": 0,
   "supports": [],
-  "tech": [],
-  "fps": null
+  "tech": []
 }

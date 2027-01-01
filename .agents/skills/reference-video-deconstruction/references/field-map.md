@@ -1,23 +1,71 @@
-# 从模板字段到拆片字段
+# 原模板字段：保留原名
 
-来源为 doorlessai/explainer-video 的 styles/*/STYLE.md、style.json、demo/index.html。详细抽查的十套见 ten-template-audit.md。模板元数据不是原视频真实工程参数，叙事样例也不是原片事实。
+来源：[doorlessai/explainer-video](https://github.com/doorlessai/explainer-video)。版本 ec2b64028ac3716a5dda559dec6551c40c164ba5，原仓库 MIT 许可见 templates/UPSTREAM-LICENSE.txt。
 
-## style.json 的元数据
-- id：稳定的英文短名；station、stationTitleEn/Zh：所属类别及双语名称。order 是库内排序，须由库规则分配，不从视频推断。
-- titleEn/Zh、taglineEn/Zh：风格名和一句话说明；demoTitleEn/Zh：本次演示标题。bestForEn/Zh：适用场景，区分推断与原片内容。
-- palette：按角色采样的 HEX 色板；STYLE.md 补充每色使用位置、明暗关系、采样区域和时间。压缩画面颜色不等于材质底色。
-- duration、fps、supports：秒、帧率、可用画幅。区分源片实测和新 demo 输出设置；只有实际验证过的画幅才列为支持。
-- tech：实际实现所用技术；与原工程已证实技术、推断技术分开。bgm 仅在新示例确有授权配乐时填写，未使用填 null；不提取或复用未授权音乐。
-- benchmarkChannel（可选）：仅有明确来源时记录 name、handle、url、referenceVideo、referenceTitle；subscribers 和 subscribersDisplay 需要来源与日期，不知道不填。darkHorses、featured、featuredRank 是目录运营字段，非风格必需；无证据不编造。
+templates/upstream-style-metadata.json 保留 133 套原 style.json 的字段名、嵌套结构与值，按原 id 索引；外层索引不是原字段。templates/source-template-index.json 列出每套原始文件路径、style.json 字段类型、STYLE.md 实际栏目/表头、demo 配置项、图片与视频路径。不要把栏目名改写成新的统一字段。
 
-## STYLE.md 的视觉与镜头
-- 视觉身份：画面媒介、轮廓与线条、形状语言、层次、密度、边缘、纹理、空间透视、留白、风格锚点与禁止的偏离。
-- 色彩：HEX、角色、区域、色彩关系、梯度、随时间变化。光影：方向、软硬、明暗比、环境补光、接触阴影、曝光、色调映射；单位及可信度单列。2D 用填色、描边、投影、渐变等实际机制。
-- 材质：每个材质槽的对象、底色、粗糙度、金属度、清漆、透明度、法线/凹凸、贴图来源与尺度、UV、反射清晰度；无三维材质时记录填色、笔刷、颗粒与纹理尺度。工程值与推断值分开。
-- 构图与文字：每种画幅的主体包围框、位置、占屏比例、前中后景、遮挡、安全区坐标；字体、字号、字重、字距、对齐、出现/消失时段。
-- 分镜：镜头 ID、起止秒/帧、景别、机位、视角/FOV、焦点/景深、运镜路径、转场与衔接。每个对象列入场、退场、位移/旋转/缩放、关键帧、缓动、延迟、回弹、循环、粒子及阴影同步。
-- 声音：旁白与字幕时间、音效事件、节拍和转场；无音轨写无。不因视觉相似而使用原片音轨。
-- 实现与复核：技术栈与版本、函数/模块、资源许可、随机种子、时间驱动、输出尺寸、关键帧检查点、允许偏差、禁止项与失败处理。
+## style.json 原字段
+- id
+- station
+- stationTitleEn
+- stationTitleZh
+- order
+- titleEn
+- titleZh
+- taglineEn
+- taglineZh
+- palette
+- bgm
+- bestForEn
+- bestForZh
+- demoTitleEn
+- demoTitleZh
+- duration
+- supports
+- tech
+- fps
+- benchmarkChannel
+- benchmarkChannel.name
+- benchmarkChannel.handle
+- benchmarkChannel.url
+- benchmarkChannel.subscribers
+- benchmarkChannel.subscribersDisplay
+- benchmarkChannel.referenceVideo
+- benchmarkChannel.referenceTitle
+- darkHorses
+- darkHorses[]
+- darkHorses[].name
+- darkHorses[].handle
+- darkHorses[].subscribers
+- darkHorses[].subscriber_source
+- darkHorses[].recent_hit_title
+- darkHorses[].recent_hit_url
+- darkHorses[].views
+- darkHorses[].why_code_can_replicate
+- darkHorses[].faceless
+- darkHorses[].checked_at
+- featured
+- featuredRank
+- darkHorses[].subscriberSource
+- darkHorses[].recentHitTitle
+- darkHorses[].recentHitUrl
+- darkHorses[].whyCodeCanReplicate
+- darkHorses[].checkedAt
+- darkHorses[].hit_title
+- darkHorses[].hit_url
+- darkHorses[].note
+- darkHorses[].previous_example_title
+- darkHorses[].previous_example_views
+- darkHorses[].previous_example_url
+- darkHorses[].views_note
 
-## 证据账本
-每个值附 source=project / observed / inferred / unknown / not_applicable、时间码或工程路径、单位、可信度、可调范围、验证方法。原片参数与重建参数分栏；未知用 null，不能以默认值冒充测量。场景内容与跨镜头风格分开。
+不同模板不都有可选字段，保留原来的拼写与大小写，例如 darkHorses 内同时存在不同命名。缺失不凭空补值。原模板的排序、频道和统计是目录数据，不从画面推断。
+
+## STYLE.md
+每套使用自己的栏目，不存在统一强制标题。索引中逐套保留 style_sections、table_columns、style_inline_field_labels；按所选模板的实际栏目和表头填原片分析。色板、分镜、光影材质、镜头、动效、字体、音画和验收的具体写法依该模板而定。
+
+## demo
+原库通过 demo/index.html 与运行时生成画面。其 ExplainerStage 选项实际出现的字段为 id、title、duration、fps、bg、chapters、captions、events；运行时另支持 bgm、narration、lang、aspect、capture、container。章节常见 start/end/title，字幕 start/end/text，事件 t/sfx/gain。以具体源文件实际使用项为准，原样保留名称。场景专属几何、灯光、材质和运动参数从对应 demo 代码提取，不强造统一字段。
+
+## 图片与视频
+原库 docs/cards/<id>.webp 是卡片图，docs/thumbnails/covers/ 下是封面；每套路径已在索引中列出。它们不自动等于原片关键帧。docs/trailer/launch-trailer-16x9.mp4 是总预告，不是每套独立 MP4。各套实际动态样片入口是 styles/<id>/demo/index.html。源视频参考链接如有则见 benchmarkChannel.referenceVideo。外部图片及原片按各自许可使用，不因代码 MIT 就假定均可转载。

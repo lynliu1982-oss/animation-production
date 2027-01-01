@@ -1,13 +1,10 @@
-# 输出契约
+# 输出约定
 
-样式交付目录与参考库一致：
-styles/<id>/STYLE.md：标题、来源与解释、视觉规则、分镜表、画幅/文字、实现和复核。按实际片种增减章节；不是强制套用某一片的剧情。
-styles/<id>/style.json：机器可读目录元数据。模板见 templates/style.json。可选来源字段只有有依据时才填写；输出名、目录 id 保持一致。
-styles/<id>/demo/index.html：能运行的代表性示例。若依赖模块、素材或构建步骤，随包提供并写明启动方式；能单文件运行时优先单文件。不能用静态截图冒充动画。
-analysis/<id>/：source.json、shots.json、evidence.json、frames/、review.md；保留原片和重建差异及授权。公开发布前确认截图许可。
+风格交付沿用上游路径与格式：
+- styles/<id>/STYLE.md：参考所选上游模板的实际栏目、表头与表达结构；填写本次原片分析。
+- styles/<id>/style.json：保留上游字段名、大小写、嵌套和类型。模板见 templates/style.json；原始 133 份数据见 templates/upstream-style-metadata.json。可选字段按所选模板和证据使用，不伪造统计。
+- styles/<id>/demo/index.html：可运行的程序化样片，所需依赖随包提供。实际使用的运行时和参数依所选实现。不得用静态图片或原视频冒充重建。
 
-STYLE.md 的分镜表写时间/帧范围、相机与动作、画面验收点；另写色彩材质、镜头语言、运动、文字与音频、禁止项、实现与复核。适用时分 16:9/9:16 写布局，未验证的比例不标支持。
+templates/source-template-index.json 记录各模板实际 STYLE.md 栏目/表头、demo 配置、原图卡片和封面路径。卡片不是原片关键帧。上游总预告位于 docs/trailer/launch-trailer-16x9.mp4，不是每套独立视频。按许可使用图片和视频。
 
-style.json 的 duration/fps/supports/tech 描述实际 demo，不冒充源片参数；源片信息在 source.json。palette 是画面采样色板，角色说明写在 STYLE.md。tech 是已实现技术。可选 benchmarkChannel 仅记录可核验来源，未知统计不编造。无配乐则 bgm=null。原库的排行、栏目、双语标题属于目录信息，不能从视频自动推断，未知写 null 或注明待分配。
-
-每轮参数文件使用 templates/parameters.json 的字段结构，逐镜/对象扩展；来源值与重建值分开。版本目录和最终产物见 references/workflow.md。
+独立的分析产物：analysis/<id>/ 保存来源、逐镜证据帧、每轮参数及技术决策、生成样片、对照和评分、ledger.json。通过后保存 accepted-parameters.json、METHOD.md。这些是本 Skill 的工作记录，不是上游 style.json 字段。完整流程见 workflow.md。
