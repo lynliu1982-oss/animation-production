@@ -1,5 +1,8 @@
 # 工具链与起始参数
 
+## 默认路线
+JavaScript/Three.js 代码生成几何与动画 → WebGL 在浏览器实时渲染 → 构建 HTML 预览。HTML 是展示入口，核心场景逻辑在 src/full.js、src/bike-part.js；贴图和 HDR 数据在 src/asset-data.js。此项目没有依赖 Blender 来运行网页。视频回退需单独渲染和编码。
+
 ## 此仓库重建版实际使用
 - Three.js 0.188.0 + 浏览器 WebGL：场景、相机、网格与实时渲染。不是原片作者的插件清单。
 - Three.js Reflector：场景反射；自定义 GLSL 着色器叠加湿度噪声、模糊与视角衰减。HDRLoader + PMREMGenerator：加载 HDR 环境并生成环境光反射。

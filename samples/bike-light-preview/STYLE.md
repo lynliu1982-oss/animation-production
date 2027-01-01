@@ -7,6 +7,8 @@
 - 画风：自然环境衬托高饱和彩色图形；镜头在场景中连续移动，保持尺度与透视。
 - 动效：逐笔绘制、柱体生长、卡片翻起、花朵展开、雨线与落点涟漪；只选符合新片内容的动作。
 
+**默认制作**：JavaScript + Three.js 程序化生成场景，WebGL 在 HTML 网页中实时渲染；不是先用 Blender 手工建模。
+
 **完整风格 Skill**：[wet-street-cinematic-style](skills/wet-street-cinematic-style/SKILL.md)。[工具链和参数](skills/wet-street-cinematic-style/references/implementation.md)区分重建版实际用法与原片未知信息。
 
 [查看预览视频](media/preview.mp4) · [网页预览](https://lynliu1982-oss.github.io/animation-production/)
