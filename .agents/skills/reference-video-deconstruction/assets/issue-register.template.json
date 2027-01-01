@@ -1,0 +1,11 @@
+{
+  "source_id": "",
+  "selection": {"start": 0, "end": 0},
+  "rounds": [
+    {
+      "id": "v001",
+      "coverage": {"complete": false, "evidence": "", "segments": []},
+      "issues": []
+    }
+  ]
+}

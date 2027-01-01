@@ -3,6 +3,7 @@
 import argparse, json, math
 from pathlib import Path
 from score import evaluate
+from check_issues import check
 
 def replay(ledger, root):
     state={}; issues=[]; rounds=ledger.get("rounds",[]); last=None
@@ -39,6 +40,18 @@ def replay(ledger, root):
                 elif isinstance(ch.get("after"),dict): state[key]=ch["after"]
                 else: issues.append(f"{rid}: missing new value {key}")
             else: issues.append(f"{rid}: unknown operation {op}")
+    register=ledger.get("issue_register")
+    if not isinstance(register,str) or not register:
+        issues.append("missing issue_register")
+    else:
+        path=(root/register).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file():
+            issues.append("invalid issue_register path")
+        else:
+            try:
+                issues.extend(check(json.loads(path.read_text(encoding="utf-8")),ledger,True))
+            except (ValueError,TypeError,KeyError) as e:
+                issues.append("invalid issue_register: "+str(e))
     if not last or last["status"]!="pass" or last["score"] is None or last["score"]<90:
         issues.append("latest round has not passed 90")
     return {"status":"accepted" if not issues else "draft","issues":issues,
