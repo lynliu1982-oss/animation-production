@@ -1,6 +1,6 @@
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
-import {configureRenderer,createAsphalt,createReflection,createLighting} from '../../../core/styles/wet-street.js';
+import {configureRenderer,createAsphalt,createReflection,createLighting} from '../render/wet-street.js';
 import * as THREE from 'three';
 import assets from './asset-data.js';
 import {makeBike} from './bike-part.js';

@@ -2,7 +2,7 @@ import * as T from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {configureRenderer,createAsphalt,createLighting,createReflection} from '../../../core/styles/wet-street.js';
+import {configureRenderer,createAsphalt,createLighting,createReflection} from '../../../samples/bike-light-preview/render/wet-street.js';
 import assets from '../../../samples/bike-light-preview/src/asset-data.js';
 import {makeMotorcycle} from './motorcycle.js';
 

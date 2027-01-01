@@ -14,4 +14,4 @@
 此样片为重建预览，并非原始工程。若要求高度贴近原片，应再对照用户提供的原片逐镜头验收；不能仅凭风格说明保证完全一致。
 
 ## 可执行风格实现
-共享渲染器配置、光照、沥青材质和湿地反射见 [core/styles/wet-street.js](../../core/styles/wet-street.js)。样片与新片都调用它，不应复制后各自修改。场景特有动作仍在 src/full.js。
+本样片的渲染器配置、光照、沥青材质和湿地反射见 [render/wet-street.js](render/wet-street.js)。选择 Back 风格的影片可引用这里的代码；其他风格不调用它。场景特有动作仍在 src/full.js。

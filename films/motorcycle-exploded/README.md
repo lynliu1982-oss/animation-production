@@ -1,6 +1,6 @@
 # 摩托车拆解 · Back 系列
 
-15 秒程序化网页短片。使用 Three.js / WebGL 实时渲染，所有摩托车部件由代码生成，不使用 AI 图片或 Blender。它复用 `core/styles/wet-street.js` 的灯光、色彩管理、湿地反射与沥青材质，以及 Back 样片中已有的贴图/HDR。
+15 秒程序化网页短片。使用 Three.js / WebGL 实时渲染，所有摩托车部件由代码生成，不使用 AI 图片或 Blender。它复用 `samples/bike-light-preview/render/wet-street.js` 的灯光、色彩管理、湿地反射与沥青材质，以及 Back 样片中已有的贴图/HDR。
 
 ## 打开
 直接打开 `dist/index.html`。支持 WebGL 的浏览器可播放、暂停、拖动时间轴和重置。默认全景镜头，可切换整车跟拍或全场俯视。若 iPhone 的文件预览不运行脚本，请使用发布的网页地址在 Safari 打开。所有贴图打包在 HTML 中。
