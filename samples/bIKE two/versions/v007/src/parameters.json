@@ -1,0 +1,553 @@
+{
+  "version": "v007-draft",
+  "status": "unverified",
+  "sourceInterval": [
+    0.8,
+    30.8
+  ],
+  "camera": {
+    "keys": [
+      [
+        0,
+        0
+      ],
+      [
+        3.55,
+        0
+      ],
+      [
+        4.4,
+        7
+      ],
+      [
+        5.7,
+        14
+      ],
+      [
+        6.8,
+        14
+      ],
+      [
+        8.2,
+        21
+      ],
+      [
+        9.2,
+        28
+      ],
+      [
+        10,
+        28
+      ],
+      [
+        10.9,
+        35
+      ],
+      [
+        11.85,
+        35
+      ],
+      [
+        12.5,
+        42
+      ],
+      [
+        13.3,
+        42
+      ],
+      [
+        14.3,
+        49
+      ],
+      [
+        15.2,
+        49
+      ],
+      [
+        16.8,
+        56
+      ],
+      [
+        17.2,
+        56
+      ],
+      [
+        18,
+        61
+      ],
+      [
+        18.5,
+        61
+      ],
+      [
+        19.7,
+        66
+      ],
+      [
+        20.15,
+        66
+      ],
+      [
+        20.75,
+        73
+      ],
+      [
+        22.05,
+        73
+      ],
+      [
+        22.7,
+        80
+      ],
+      [
+        23.75,
+        80
+      ],
+      [
+        24.4,
+        86
+      ],
+      [
+        25.25,
+        86
+      ],
+      [
+        26,
+        93
+      ],
+      [
+        27.8,
+        93
+      ],
+      [
+        29.5,
+        70
+      ],
+      [
+        30.6,
+        45
+      ],
+      [
+        34.8,
+        45
+      ]
+    ],
+    "cameraKeys": [
+      [
+        0,
+        1.1,
+        4.7,
+        5.9,
+        -0.4
+      ],
+      [
+        3.55,
+        1.1,
+        4.7,
+        5.9,
+        -0.4
+      ],
+      [
+        4.4,
+        1.8,
+        3.8,
+        4.8,
+        0.3
+      ],
+      [
+        5.7,
+        1.1,
+        3.7,
+        4.9,
+        -0.12
+      ],
+      [
+        6.8,
+        1.1,
+        3.7,
+        4.9,
+        -0.12
+      ],
+      [
+        8.2,
+        1.4,
+        4.4,
+        5.4,
+        0.1
+      ],
+      [
+        9.2,
+        0,
+        1.65,
+        4.85,
+        -0.025
+      ],
+      [
+        10,
+        0,
+        1.65,
+        4.85,
+        -0.025
+      ],
+      [
+        11,
+        1.7,
+        3.8,
+        4.7,
+        0.25
+      ],
+      [
+        12.5,
+        1.4,
+        4.0,
+        5.0,
+        -0.2
+      ],
+      [
+        14.3,
+        0,
+        3.3,
+        4.4,
+        0
+      ],
+      [
+        15.2,
+        0,
+        3.3,
+        4.4,
+        0
+      ],
+      [
+        16.8,
+        1.2,
+        4.4,
+        5.5,
+        -0.18
+      ],
+      [
+        18,
+        1.5,
+        4.6,
+        5.8,
+        -0.1
+      ],
+      [
+        19.7,
+        1.2,
+        4.4,
+        5.1,
+        -0.12
+      ],
+      [
+        21.5,
+        1.3,
+        3.6,
+        4.7,
+        -0.1
+      ],
+      [
+        23.3,
+        0,
+        3.0,
+        4.0,
+        0
+      ],
+      [
+        24.8,
+        1.1,
+        4.0,
+        4.8,
+        -0.1
+      ],
+      [
+        26,
+        1.1,
+        4.2,
+        5.0,
+        -0.08
+      ],
+      [
+        27.8,
+        1.1,
+        6.0,
+        7.5,
+        -0.12
+      ]
+    ],
+    "introPositions": [
+      [
+        -1.55,
+        0.53,
+        1.8
+      ],
+      [
+        2.0,
+        3.2,
+        4.45
+      ],
+      [
+        3.3,
+        3.3,
+        5.0
+      ]
+    ],
+    "introTargets": [
+      [
+        -1.95,
+        0.015,
+        0.9
+      ],
+      [
+        0.25,
+        0.25,
+        -0.3
+      ],
+      [
+        1.05,
+        0.35,
+        -0.3
+      ]
+    ],
+    "fov": 41,
+    "summerPosition": [
+      27.5,
+      2.1,
+      6.8
+    ]
+  },
+  "overview": {
+    "layout": {
+      "0": [
+        73.7,
+        1,
+        1.9
+      ],
+      "7": [
+        75.9,
+        -2.2,
+        0.85
+      ],
+      "14": [
+        75.9,
+        2.6,
+        0.78
+      ],
+      "21": [
+        70.2,
+        3.8,
+        0.8
+      ],
+      "28": [
+        65.7,
+        -4.0,
+        1.0
+      ],
+      "35": [
+        74.9,
+        -2.8,
+        0.88
+      ],
+      "42": [
+        73.4,
+        4.1,
+        0.82
+      ],
+      "49": [
+        72.5,
+        -2.6,
+        1.45
+      ],
+      "56": [
+        72,
+        3.9,
+        0.85
+      ],
+      "61": [
+        67.7,
+        -3.8,
+        0.83
+      ],
+      "66": [
+        68.2,
+        -0.5,
+        1.03
+      ],
+      "73": [
+        68.5,
+        4.3,
+        0.92
+      ],
+      "80": [
+        76.7,
+        0.4,
+        1.12
+      ],
+      "86": [
+        74.8,
+        1.5,
+        0.85
+      ],
+      "93": [
+        67.2,
+        3.1,
+        0.95
+      ]
+    },
+    "cameraPosition": [
+      74,
+      14,
+      7
+    ],
+    "target": [
+      72,
+      0,
+      0.2
+    ],
+    "roll": 0,
+    "transition": [
+      27.4,
+      28.9
+    ],
+    "fov": 40
+  },
+  "road": {
+    "dryRoughness": 0.88,
+    "wetRoughness": 0.48,
+    "dryClearcoat": 0.06,
+    "wetClearcoat": 0.75,
+    "dryCoatRoughness": 0.48,
+    "wetCoatRoughness": 0.16,
+    "grainFrequency": 75,
+    "wetMaskFrequency": [
+      0.47,
+      1.8,
+      5.7
+    ],
+    "wetWindow": [
+      26.35,
+      28.7
+    ]
+  },
+  "light": {
+    "sunOffset": [
+      7,
+      14,
+      -6
+    ],
+    "dryIntensity": 2.35,
+    "wetIntensity": 3,
+    "overviewIntensity": 3.5,
+    "exposure": 0.94,
+    "environment": 0.38,
+    "shadowMap": 1024,
+    "overviewOffset": [
+      -3.5,
+      13,
+      -7.5
+    ]
+  },
+  "bike": {
+    "paintRoughness": 0.32,
+    "paintMetalness": 0.55,
+    "clearcoat": 0.72,
+    "clearcoatRoughness": 0.22,
+    "saddleColor": "#e2bc53",
+    "wheelRadius": 0.416,
+    "heading": 0.53,
+    "scale": 0.8
+  },
+  "motion": {
+    "bridge": [
+      3.5,
+      0.45
+    ],
+    "people": [
+      4.9,
+      0.095,
+      0.78
+    ],
+    "ui": [
+      7.22,
+      0.2,
+      0.4
+    ],
+    "summer": [
+      8.95,
+      0.17,
+      0.7
+    ],
+    "geometry": [
+      10.7,
+      0.13,
+      0.65
+    ],
+    "design": [
+      11.75,
+      0.55
+    ],
+    "flowerStem": [
+      14.3,
+      0.59
+    ],
+    "flowerPetals": [
+      14.92,
+      0.005,
+      0.44
+    ],
+    "filmCards": [
+      15.85,
+      0.12,
+      0.85
+    ],
+    "disc": [
+      20.65,
+      0.48,
+      0.1,
+      1.1
+    ],
+    "hop": [
+      19.1,
+      0.23,
+      0.46
+    ],
+    "truckExplode": [
+      23.48,
+      0.72,
+      0.6
+    ],
+    "plane": [
+      24.1,
+      1.45
+    ],
+    "lemon": [
+      25.6,
+      0.6,
+      25.95,
+      0.65,
+      26.1,
+      0.48
+    ],
+    "rain": [
+      26.25,
+      26.85,
+      28.3,
+      29.35
+    ]
+  },
+  "notes": [
+    "All numerical values are reconstruction choices, not original project settings.",
+    "Time values use source seconds; exported sample starts at source 0.8 s.",
+    "Not accepted: requires rendered comparison and critical-action verification.",
+    "Unverified draft; issue-by-issue status and rendered evidence are required before acceptance.",
+    "All stations and camera use a single spatial layout throughout; no cross-dissolve between incompatible scenes.",
+    "Round 7: continuous spiral ribbon, local label isolation, bike heading and framing, projected canopy and higher-frequency grain."
+  ],
+  "discDetail": {
+    "turns": 9,
+    "segmentsPerTurn": 160,
+    "lineWidth": 0.0045,
+    "lift": 0.13,
+    "tilt": 0.075,
+    "turnsPerSecond": 1.1
+  }
+}

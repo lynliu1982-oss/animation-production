@@ -1,0 +1,122 @@
+[
+  {
+    "parameter": "camera.introPositions[1][0]",
+    "before": 1.4,
+    "after": 2.0
+  },
+  {
+    "parameter": "camera.introPositions[1][1]",
+    "before": 0.7,
+    "after": 3.2
+  },
+  {
+    "parameter": "camera.introPositions[1][2]",
+    "before": 1.2,
+    "after": 4.45
+  },
+  {
+    "parameter": "camera.introPositions[2][0]",
+    "before": 3,
+    "after": 3.3
+  },
+  {
+    "parameter": "camera.introPositions[2][1]",
+    "before": 2.3,
+    "after": 3.3
+  },
+  {
+    "parameter": "camera.introPositions[2][2]",
+    "before": 3.7,
+    "after": 5.0
+  },
+  {
+    "parameter": "camera.introTargets[1][0]",
+    "before": 0.65,
+    "after": 0.25
+  },
+  {
+    "parameter": "camera.introTargets[1][1]",
+    "before": 0.28,
+    "after": 0.25
+  },
+  {
+    "parameter": "camera.introTargets[2][0]",
+    "before": 1.15,
+    "after": 1.05
+  },
+  {
+    "parameter": "camera.introTargets[2][1]",
+    "before": 0.45,
+    "after": 0.35
+  },
+  {
+    "parameter": "road.grainFrequency",
+    "before": 135,
+    "after": 75
+  },
+  {
+    "parameter": "light.sunOffset[0]",
+    "before": -6,
+    "after": 7
+  },
+  {
+    "parameter": "light.sunOffset[2]",
+    "before": -9,
+    "after": -6
+  },
+  {
+    "parameter": "light.overviewOffset[0]",
+    "before": 2.8,
+    "after": -3.5
+  },
+  {
+    "parameter": "light.overviewOffset[1]",
+    "before": 14,
+    "after": 13
+  },
+  {
+    "parameter": "light.overviewOffset[2]",
+    "before": -6.3,
+    "after": -7.5
+  },
+  {
+    "parameter": "bike.heading",
+    "before": null,
+    "after": 0.53
+  },
+  {
+    "parameter": "bike.scale",
+    "before": null,
+    "after": 0.8
+  },
+  {
+    "parameter": "discDetail.turns",
+    "before": null,
+    "after": 9
+  },
+  {
+    "parameter": "discDetail.segmentsPerTurn",
+    "before": null,
+    "after": 160
+  },
+  {
+    "parameter": "discDetail.lineWidth",
+    "before": null,
+    "after": 0.0045
+  },
+  {
+    "parameter": "discDetail.lift",
+    "before": null,
+    "after": 0.13
+  },
+  {
+    "parameter": "discDetail.tilt",
+    "before": null,
+    "after": 0.075
+  },
+  {
+    "parameter": "discDetail.turnsPerSecond",
+    "before": null,
+    "after": 1.1
+  }
+]

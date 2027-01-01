@@ -1,0 +1,20 @@
+{
+  "round": 7,
+  "status": "未通过90%，不锁定",
+  "video_sha256": "e6aac57a89ca695611f3c4cc21475f4bc299c523b18ac987a52a0b1e31301046",
+  "parameters_sha256": "d2af9d3653a84ebe11f011bf5a3f0ac9573b458991d4239039edb8644c1c529b",
+  "issues": 91,
+  "changed_parameter_values": 24,
+  "duration": 30,
+  "fps": 24,
+  "resolution": [
+    480,
+    600
+  ],
+  "comparison": "compare/diagnostics.json",
+  "limitations": [
+    "像素指标不能替代风格分数",
+    "未完成每项连续动作的验收",
+    "无音轨"
+  ]
+}
